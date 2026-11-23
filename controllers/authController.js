@@ -1,6 +1,5 @@
 const { body, validationResult, matchedData } = require("express-validator");
-const db = require("../db/queries");
-const passport = require("../config/passport");
+const passport = require("../config/passport.config");
 const { passwordErrors } = require("../utils/validationUtils");
 const bcrypt = require("bcryptjs");
 

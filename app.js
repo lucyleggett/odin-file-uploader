@@ -1,31 +1,36 @@
 require("dotenv").config();
+require("./config/passport.config");
 
 const express = require("express");
+const expressSession = require("express-session");
+const prisma = require("./lib/prisma.js");
+const { PrismaSessionStore } = require("@quixo3/prisma-session-store");
 const path = require("node:path");
-const session = require("express-session");
 const passport = require("passport");
 
-require("./config/passport");
-
-const { indexRouter } = require("./routes/indexRouter");
 const authRouter = require("./routes/authRouter");
-const { toSentenceCase, toTitleCase } = require("./utils/formatUtils");
 
 const app = express();
 
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
-app.locals.toSentenceCase = toSentenceCase;
-app.locals.toTitleCase = toTitleCase;
 
 app.use(express.static("public"));
 app.use(express.urlencoded({ extended: true }));
 
 app.use(
-  session({
+  expressSession({
+    cookie: {
+      maxAge: 7 * 24 * 60 * 60 * 1000, // ms
+    },
     secret: process.env.SESSION_SECRET,
-    resave: false,
-    saveUninitialized: false,
+    resave: true,
+    saveUninitialized: true,
+    store: new PrismaSessionStore(prisma, {
+      checkPeriod: 2 * 60 * 1000, //ms
+      dbRecordIdIsSessionId: true,
+      dbRecordIdFunction: undefined,
+    }),
   }),
 );
 app.use(passport.session());
@@ -35,7 +40,6 @@ app.use((req, res, next) => {
   next();
 });
 
-app.use("/", indexRouter);
 app.use("/", authRouter);
 
 app.use((err, req, res, next) => {
