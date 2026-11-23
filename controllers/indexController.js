@@ -1,46 +1,68 @@
-const upload = require("../config/multer.config");
 const userRepo = require("../repositories/user.repo");
 const fileRepo = require("../repositories/file.repo");
+const { matchedData, body, validationResult } = require("express-validator");
 
 exports.viewIndex = (req, res) => {
   res.render("index", {
+    message: "",
     errors: {},
   });
 };
 
-const uploadMiddleware = upload.array("files", 10);
-
-exports.uploadFiles = (req, res) => {
-  uploadMiddleware(
-    req,
-    res,
-    (err = {
-      if(err) {
-        return res.render("index", {
-          errors: { msg: err.message || err },
-        });
-      },
-    }),
-  );
-
-  let errors = [];
-
-  req.files.forEach((file) => {
-    const data = {
-      name: file.name,
-      url: file.url,
-      userId: req.user.id,
-      sizeMb: file.size / 1000000,
-    };
-
-    try {
-      fileRepo.addFile(file.data);
-    } catch (error) {
-      errors.push(error);
+const validateFiles = [
+  body("name").trim().notEmpty().withMessage("Name is required."),
+  body("files").custom((value, { req }) => {
+    if (req.files.length < 1) {
+      throw new Error("Please upload a file.");
     }
-  });
+    return true;
+  }),
+];
 
-  res.render("index", {
-    errors: {},
-  });
-};
+exports.uploadFiles = [
+  validateFiles,
+  async (req, res) => {
+    const valErrors = validationResult(req);
+
+    if (!valErrors.isEmpty()) {
+      return res.render(
+        "index",
+        {
+          message: "",
+          errors: valErrors.mapped(),
+        },
+        {
+          message: req.body.message,
+        },
+      );
+    }
+
+    const { name } = matchedData(req);
+    let errors = [];
+
+    if (req.files && req.files.length > 0) {
+      for (const file of req.files) {
+        const data = {
+          id: file.id,
+          name,
+          url: file.path,
+          userId: req.user.id,
+          sizeBytes: file.size,
+          type: file.extension,
+        };
+
+        try {
+          await fileRepo.addFile(data);
+        } catch (error) {
+          errors.push(error);
+        }
+      }
+    }
+
+    res.render("index", {
+      message: errors.length === 0 ? "File uploaded successfully." : "",
+      errors:
+        errors.length > 0 ? { msg: "One or more files failed to save." } : {},
+    });
+  },
+];

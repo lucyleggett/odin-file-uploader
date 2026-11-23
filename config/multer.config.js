@@ -1,22 +1,28 @@
 const multer = require("multer");
 const crypto = require("crypto");
+const path = require("path");
 
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
     cb(null, "/Users/lucy/Downloads/my-uploads");
   },
   filename: function (req, file, cb) {
-    crypto.randomBytes(16, function (err, raw) {
-      if (err) return cb(err);
-      cb(null, file.fieldname + "-" + raw.toString("hex"));
-    });
+    const fileId = crypto.randomUUID();
+    file.id = fileId;
+
+    const ext = path.extname(file.originalname);
+    file.extension = ext;
+
+    const baseName = path.basename(file.originalname, ext);
+
+    cb(null, `${baseName}-${fileId}${ext}`);
   },
 });
 
 const upload = multer({
   storage: storage,
   limits: function (req) {
-    return { fileSize: req.user.maxUploadSizeMb };
+    return { fileSize: req.user.maxUploadSizeBytes };
   },
 });
 

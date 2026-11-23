@@ -2,13 +2,13 @@ const { body, validationResult, matchedData } = require("express-validator");
 const passport = require("../config/passport.config");
 const { passwordErrors } = require("../utils/validationUtils");
 const bcrypt = require("bcryptjs");
-const { findUserByUsername, createUser } = require("../repositories/user.repo");
+const userRepo = require("../repositories/user.repo");
 
 const validateSignUp = [
   body("username")
     .trim()
     .custom(async (value) => {
-      const user = await findUserByUsername(value);
+      const user = await userRepo.findUserByUsername(value);
       if (user) throw new Error("This username is already taken.");
     })
     .isAlphanumeric("en-US")
@@ -99,6 +99,7 @@ exports.postSignUp = [
         errors: errs,
         values: {
           username: req.body.username,
+          email: req.body.email,
           firstName: req.body.firstName,
           surname: req.body.surname,
         },
@@ -114,7 +115,13 @@ exports.postSignUp = [
 
       const password = await bcrypt.hash(req.body.createPassword, 10);
 
-      await createUser({ username, password, email, firstName, surname });
+      await userRepo.createUser({
+        username,
+        password,
+        email,
+        firstName,
+        surname,
+      });
 
       return res.redirect("/login");
     } catch (error) {

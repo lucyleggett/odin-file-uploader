@@ -1,14 +1,14 @@
 const prisma = require("../lib/prisma.js");
 
-exports.addFile = async (data) => {
-  const { name, url, userId, sizeMb } = data;
-
+exports.addFile = async ({ id, name, url, sizeBytes, type, userId }) => {
   return await prisma.file.create({
     data: {
+      id,
       name,
       url,
+      sizeBytes,
+      type,
       userId,
-      sizeMb
     },
   });
 };

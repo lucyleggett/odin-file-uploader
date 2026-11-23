@@ -1,15 +1,12 @@
 const passport = require("passport");
 const LocalStrategy = require("passport-local").Strategy;
 const bcrypt = require("bcryptjs");
-const {
-  findUserByUsername,
-  findUserById,
-} = require("../repositories/user.repo");
+const userRepo = require("../repositories/user.repo");
 
 passport.use(
   new LocalStrategy(async (username, password, done) => {
     try {
-      const user = await findUserByUsername(username);
+      const user = await userRepo.findUserByUsername(username);
 
       if (!user) {
         return done(null, false, {
@@ -35,7 +32,7 @@ passport.serializeUser((user, done) => {
 
 passport.deserializeUser(async (id, done) => {
   try {
-    const user = await findUserById(id);
+    const user = await userRepo.findUserById(id);
 
     done(null, user);
   } catch (err) {

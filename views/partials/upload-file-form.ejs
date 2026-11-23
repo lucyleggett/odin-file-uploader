@@ -1,6 +1,14 @@
 <form action="/upload" method="post" enctype="multipart/form-data">
+  <% if (errors.msg) { %>
+  <small class="error-message"> <%= errors.msg %></small>
+  <% } %>
+
+  <% if (message !== "") { %>
+  <small class="message"> <%= message %></small>
+  <% } %>
+
   <%- include("field", { name: "name", label: "Name", type: "text", placeholder: "File name" }) %>
-  <%- include("field", { name: "file", label: "File", type: "file", placeholder: "" }) %>
+  <%- include("field", { name: "files", label: "File(s)", type: "file", placeholder: "" }) %>
 
   <button type="submit">Upload</button>
 </form>

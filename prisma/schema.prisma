@@ -15,22 +15,23 @@ model Session {
 }
 
 model User {
-  id              Int    @id @default(autoincrement())
-  username        String @unique
-  password        String
-  email           String @unique
-  surname         String
-  firstName       String
-  maxUploadSizeMb Int    @default(50)
-  files           File[]
+  id                 Int    @id @default(autoincrement())
+  username           String @unique
+  password           String
+  email              String @unique
+  surname            String
+  firstName          String
+  maxUploadSizeBytes Int    @default(10000000)
+  files              File[]
 }
 
 model File {
-  id         String   @id @default(uuid())
+  id         String   @id
   name       String
   url        String?
   uploadedAt DateTime @default(now())
   userId     Int
-  sizeMb     Int
+  sizeBytes  Int
+  type       String?
   author     User     @relation(fields: [userId], references: [id])
 }
