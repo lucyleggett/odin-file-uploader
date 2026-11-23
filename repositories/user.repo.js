@@ -1,12 +1,35 @@
 const prisma = require("../lib/prisma.js");
 
-const user = await prisma.user.create({
-  data: {
-    email: "lucy@example.com",
-    files: {
-      create: { title: "Hello World", name: "Example" },
-    },
-  },
-});
+const findUserById = async (id) =>
+  await prisma.user.findUnique({
+    where: { id: id },
+  });
 
-console.log(user);
+const findUserByUsername = async (username) =>
+  await prisma.user.findUnique({
+    where: { username: username },
+  });
+
+const createUser = async ({
+  username,
+  password,
+  email,
+  firstName,
+  surname,
+}) => {
+  return await prisma.user.create({
+    data: {
+      username,
+      password,
+      firstName,
+      surname,
+      email,
+    },
+  });
+};
+
+module.exports = {
+  findUserById,
+  findUserByUsername,
+  createUser,
+};

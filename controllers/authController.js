@@ -2,19 +2,25 @@ const { body, validationResult, matchedData } = require("express-validator");
 const passport = require("../config/passport.config");
 const { passwordErrors } = require("../utils/validationUtils");
 const bcrypt = require("bcryptjs");
+const { findUserByUsername, createUser } = require("../repositories/user.repo");
 
 const validateSignUp = [
   body("username")
     .trim()
     .custom(async (value) => {
-      const user = await db.findUser(value);
+      const user = await findUserByUsername(value);
       if (user) throw new Error("This username is already taken.");
     })
     .isAlphanumeric("en-US")
     .withMessage(`Username ${passwordErrors.alphanumeric}`)
     .isLength({ max: 10 })
     .withMessage("Username cannot contain more than 10 characters."),
-  body("first_name")
+  body("email")
+    .trim()
+    .isEmail()
+    .withMessage("Please enter a valid email address.")
+    .normalizeEmail(),
+  body("firstName")
     .trim()
     .isAlpha("en-US")
     .withMessage(`First name ${passwordErrors.alpha}`),
@@ -22,14 +28,14 @@ const validateSignUp = [
     .trim()
     .isAlpha("en-US")
     .withMessage(`Surname ${passwordErrors.alpha}`),
-  body("create_password")
+  body("createPassword")
     .trim()
     .isLength({ min: 8, max: 64 })
     .withMessage("Password must be at least 8 characters long."),
-  body("confirm_password")
+  body("confirmPassword")
     .trim()
     .custom((value, { req }) => {
-      if (value !== req.body.create_password) {
+      if (value !== req.body.createPassword) {
         throw new Error("Passwords don't match.");
       }
       return true;
@@ -93,7 +99,7 @@ exports.postSignUp = [
         errors: errs,
         values: {
           username: req.body.username,
-          first_name: req.body.first_name,
+          firstName: req.body.firstName,
           surname: req.body.surname,
         },
       });
@@ -104,10 +110,11 @@ exports.postSignUp = [
     }
 
     try {
-      const { username, first_name, surname } = matchedData(req);
-      const password = await bcrypt.hash(req.body.create_password, 10);
+      const { username, email, firstName, surname } = matchedData(req);
 
-      await db.addUser({ username, password, first_name, surname });
+      const password = await bcrypt.hash(req.body.createPassword, 10);
+
+      await createUser({ username, password, email, firstName, surname });
 
       return res.redirect("/login");
     } catch (error) {

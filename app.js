@@ -9,6 +9,7 @@ const path = require("node:path");
 const passport = require("passport");
 
 const authRouter = require("./routes/authRouter");
+const indexRouter = require("./routes/indexRouter.js");
 
 const app = express();
 
@@ -41,6 +42,7 @@ app.use((req, res, next) => {
 });
 
 app.use("/", authRouter);
+app.use("/", indexRouter);
 
 app.use((err, req, res, next) => {
   console.error(err);

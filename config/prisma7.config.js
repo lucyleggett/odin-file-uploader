@@ -6,10 +6,10 @@ const rootDir = path.resolve(__dirname, "..");
 
 dotenv.config({ path: path.join(rootDir, ".env") });
 
-export default defineConfig({
-  schema: path.join(rootDir, "prisma/schema.prisma"),
+module.exports = defineConfig({
+  schema: path.join(rootDir, "prisma", "schema.prisma"),
   migrations: {
-    path: path.join(rootDir, "prisma/migrations"),
+    path: path.join(rootDir, "prisma", "migrations"),
   },
   datasource: {
     url: env("DATABASE_URL"),
