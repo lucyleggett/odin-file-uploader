@@ -21,3 +21,10 @@ exports.updateFolderName = async (folderId, userId, name) => {
   });
   return result.count > 0;
 };
+
+exports.findFolder = async (folderId, userId) => {
+  const result = await prisma.folder.findFirst({
+    where: { id: folderId, userId: req.user.id },
+  });
+  return result.count > 0;
+};

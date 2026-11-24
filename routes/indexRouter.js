@@ -14,8 +14,9 @@ const uploadMiddleware = upload.array("files", 10);
 
 indexRouter.get("/", ensureAuth, indexController.renderIndex);
 indexRouter.post(
-  "/upload",
+  "/folders/:folderId/upload",
   ensureAuth,
+  folderController.loadFolder,
   uploadMiddleware,
   fileController.uploadFiles,
 );

@@ -41,6 +41,7 @@ exports.uploadFiles = [
           userId: req.user.id,
           sizeBytes: file.size,
           type: file.extension,
+          folderId: req.folder.id,
         };
 
         try {

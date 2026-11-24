@@ -4,7 +4,7 @@ const { matchedData, body, validationResult } = require("express-validator");
 exports.createNewFolder = async (req, res) => {
   const path = "";
   await folderRepo.createFolder(req.user.id, path);
-  this.renderIndex();
+  res.redirect("/");
 };
 
 exports.updateFolderName = async (req, res) => {
@@ -22,4 +22,15 @@ exports.updateFolderName = async (req, res) => {
   );
   if (!updated) return res.status(404).send("Folder not found.");
   res.redirect("/");
+};
+
+exports.loadFolder = async (req, res) => {
+  const folderId = Number(req.params.folderId);
+  if (!Number.isInteger(folderId))
+    return res.status(400).send("Invalid folder.");
+
+  const folder = folderRepo.findFolder(folderId, req.user.id);
+  if (!folder) return res.status(404).send("Folder not found.");
+
+  req.folder = folder;
 };
