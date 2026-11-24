@@ -21,3 +21,9 @@ exports.addFile = async ({
     },
   });
 };
+
+exports.getRootFiles = async (userId) => {
+  return await prisma.file.findMany({
+    where: { userId, folderId: null },
+  });
+};

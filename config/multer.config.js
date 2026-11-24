@@ -10,7 +10,7 @@ const storage = multer.diskStorage({
     const dir = path.join(
       UPLOAD_ROOT,
       String(req.user.id),
-      String(req.folder.id),
+      String(req.folder?.id ?? "root"),
     );
 
     if (!dir.startsWith(UPLOAD_ROOT + path.sep)) {

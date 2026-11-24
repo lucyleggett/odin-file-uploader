@@ -1,5 +1,26 @@
 const folderRepo = require("../repositories/folder.repo");
 const { matchedData, body, validationResult } = require("express-validator");
+const indexController = require("./indexController");
+
+exports.loadFolder = async (req, res, next) => {
+  const { folderId } = req.params;
+
+  if (folderId === "root") {
+    req.folder = null;
+    return next();
+  }
+
+  const id = Number(folderId);
+  if (!Number.isInteger(id)) {
+    return res.status(400).send("Invalid folder.");
+  }
+
+  const folder = await folderRepo.findFolder(id, req.user.id);
+  if (!folder) return res.status(404).send("Folder not found.");
+
+  req.folder = folder;
+  next();
+};
 
 exports.createNewFolder = async (req, res) => {
   const path = "";
@@ -24,13 +45,30 @@ exports.updateFolderName = async (req, res) => {
   res.redirect("/");
 };
 
-exports.loadFolder = async (req, res) => {
-  const folderId = Number(req.params.folderId);
-  if (!Number.isInteger(folderId))
-    return res.status(400).send("Invalid folder.");
+exports.openFolder = async (req, res) => {
+  const { folderId } = req.params;
 
-  const folder = folderRepo.findFolder(folderId, req.user.id);
-  if (!folder) return res.status(404).send("Folder not found.");
+  if (folderId === "root") {
+    const [folders, files] = await Promise.all([
+      folderRepo.getAllFolders(req.user.id),
+      fileRepo.getRootFiles(req.user.id),
+    ]);
+    return indexController.renderIndex(req, res, {
+      contents: [{ folders }, { files }],
+    });
+  }
+  const id = Number(folderId);
+  const folder = Number.isInteger(id)
+    ? await folderRepo.findFolder(id, req.user.id)
+    : null;
 
-  req.folder = folder;
+  if (!folder) {
+    return indexController.renderIndex(req, res, {
+      errors: { msg: "Folder not found." },
+    });
+  }
+
+  indexController.renderIndex(req, res, {
+    contents: [{ folders: [] }, { files: folder.files }],
+  });
 };

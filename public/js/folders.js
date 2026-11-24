@@ -41,3 +41,9 @@ document.querySelectorAll(".editable").forEach((element) => {
     }
   });
 });
+
+document.querySelectorAll("div.icon-wrapper").forEach((element) => {
+  element.addEventListener("dblclick", async () => {
+    window.location.href = element.dataset.url;
+  });
+});

@@ -12,7 +12,8 @@ function ensureAuth(req, res, next) {
 
 const uploadMiddleware = upload.array("files", 10);
 
-indexRouter.get("/", ensureAuth, indexController.renderIndex);
+indexRouter.get("/", ensureAuth, indexController.viewIndex);
+
 indexRouter.post(
   "/folders/:folderId/upload",
   ensureAuth,
@@ -20,11 +21,20 @@ indexRouter.post(
   uploadMiddleware,
   fileController.uploadFiles,
 );
+
 indexRouter.post("/new-folder", ensureAuth, folderController.createNewFolder);
+
 indexRouter.post(
   "/folders/:folderId/rename",
   ensureAuth,
   folderController.updateFolderName,
+);
+
+indexRouter.get(
+  "/folders/:folderId",
+  ensureAuth,
+  folderController.loadFolder,
+  folderController.openFolder,
 );
 
 module.exports = indexRouter;

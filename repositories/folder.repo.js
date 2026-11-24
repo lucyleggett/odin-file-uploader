@@ -4,6 +4,7 @@ exports.getAllFolders = async (userId) =>
   await prisma.folder.findMany({
     where: { userId },
     include: { files: true },
+    orderBy: { createdAt: "desc" },
   });
 
 exports.createFolder = async (userId, path) =>
@@ -24,7 +25,8 @@ exports.updateFolderName = async (folderId, userId, name) => {
 
 exports.findFolder = async (folderId, userId) => {
   const result = await prisma.folder.findFirst({
-    where: { id: folderId, userId: req.user.id },
+    where: { userId, id: folderId },
+    include: { files: true },
   });
   return result.count > 0;
 };

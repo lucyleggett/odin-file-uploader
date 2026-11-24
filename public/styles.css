@@ -284,6 +284,25 @@ nav > ul img {
   width: 25px;
 }
 
+.folders-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(auto, 100px));
+}
+
+.icon-wrapper > svg {
+  font-size: 50px;
+}
+
+.toolbar-container {
+  display: flex;
+  gap: 1em;
+  margin-bottom: 1em;
+}
+
+.clickable * {
+  pointer-events: none;
+}
+
 aside {
   position: relative;
   grid-area: 1 / 2 / -1 / -1;

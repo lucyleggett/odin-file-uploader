@@ -1,5 +1,6 @@
 const fileRepo = require("../repositories/file.repo");
 const { matchedData, body, validationResult } = require("express-validator");
+const { renderIndex } = require("./indexController");
 
 const validateFiles = [
   body("name").trim().notEmpty().withMessage("Name is required."),
@@ -13,49 +14,41 @@ const validateFiles = [
 
 exports.uploadFiles = [
   validateFiles,
-  async (req, res) => {
-    const valErrors = validationResult(req);
+  async (req, res, next) => {
+    const files = req.files ?? [];
 
-    if (!valErrors.isEmpty()) {
-      return res.render(
-        "index",
-        {
-          message: "",
-          errors: valErrors.mapped(),
-        },
-        {
-          message: req.body.message,
-        },
-      );
-    }
+    try {
+      const valErrors = validationResult(req);
+      if (!valErrors.isEmpty() || files.length === 0) {
+        await Promise.all(files.map((f) => fs.unlink(f.path).catch(() => {})));
+        return res
+          .status(400)
+          .redirect(errors.length ? "/?error=upload" : "/?uploaded=1");
+      }
 
-    const { name } = matchedData(req);
-    let errors = [];
+      const { name } = matchedData(req);
+      let failed = 0;
 
-    if (req.files && req.files.length > 0) {
-      for (const file of req.files) {
-        const data = {
-          id: file.id,
-          name,
-          url: file.path,
-          userId: req.user.id,
-          sizeBytes: file.size,
-          type: file.extension,
-          folderId: req.folder.id,
-        };
-
+      for (const file of files) {
         try {
-          await fileRepo.addFile(data);
-        } catch (error) {
-          errors.push(error);
+          await fileRepo.addFile({
+            id: file.id,
+            name: files.length === 1 && name ? name : file.originalname,
+            url: file.path,
+            userId: req.user.id,
+            sizeBytes: file.size,
+            type: file.extension,
+            folderId: req.folder?.id ?? null,
+          });
+        } catch (err) {
+          failed++;
+          await fs.unlink(file.path).catch(() => {});
         }
       }
-    }
 
-    res.render("index", {
-      message: errors.length === 0 ? "File uploaded successfully." : "",
-      errors:
-        errors.length > 0 ? { msg: "One or more files failed to save." } : {},
-    });
+      res.redirect(failed ? "/?error=upload" : "/?uploaded=1");
+    } catch (err) {
+      next(err);
+    }
   },
 ];
