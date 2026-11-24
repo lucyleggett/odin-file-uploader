@@ -1,0 +1,10 @@
+<div class="archive-container">
+  <%- include("toolbar.ejs")%>
+  <% if (folders && folders.length > 0) { %>
+  <% folders.forEach((folder) => { %>
+  <%- include("folder.ejs", { folder }) %>
+  <% }) %>
+  <% } else { %>
+  <p>No folders found.</p>
+  <% } %>
+</div>

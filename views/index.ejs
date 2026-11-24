@@ -18,11 +18,13 @@
 
     <div class="index-container">
       <%- include("partials/upload-file-form.ejs") %>
+      <%- include("partials/archive.ejs", { folders: folders || [] }) %>
     </div>
 
     <%- include("partials/footer.ejs") %>
   </div>
 
+  <script src="/js/folders.js"></script>
 </body>
 
 </html>

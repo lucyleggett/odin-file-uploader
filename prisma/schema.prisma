@@ -36,12 +36,12 @@ model File {
   type       String?
   author     User     @relation(fields: [userId], references: [id])
   folder     Folder?  @relation(fields: [folderId], references: [id])
-  folderId   String?
+  folderId   Int?
 }
 
 model Folder {
-  id        String   @id
-  name      String
+  id        Int      @id @default(autoincrement())
+  name      String   @default("Untitled")
   url       String?
   createdAt DateTime @default(now())
   userId    Int

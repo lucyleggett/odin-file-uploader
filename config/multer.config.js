@@ -4,7 +4,7 @@ const path = require("path");
 
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
-    cb(null, "/Users/lucy/Downloads/my-uploads");
+    cb(null, `${process.env.LOCAL_PATH}/${req.params.path}`);
   },
   filename: function (req, file, cb) {
     const fileId = crypto.randomUUID();

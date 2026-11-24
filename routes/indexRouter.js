@@ -1,5 +1,7 @@
 const { Router } = require("express");
 const indexController = require("../controllers/indexController");
+const folderController = require("../controllers/folderController");
+const fileController = require("../controllers/fileController");
 const indexRouter = Router();
 const upload = require("../config/multer.config");
 
@@ -10,12 +12,18 @@ function ensureAuth(req, res, next) {
 
 const uploadMiddleware = upload.array("files", 10);
 
-indexRouter.get("/", indexController.viewIndex);
+indexRouter.get("/", ensureAuth, indexController.renderIndex);
 indexRouter.post(
   "/upload",
   ensureAuth,
   uploadMiddleware,
-  indexController.uploadFiles,
+  fileController.uploadFiles,
+);
+indexRouter.post("/new-folder", ensureAuth, folderController.createNewFolder);
+indexRouter.post(
+  "/folders/:folderId/rename",
+  ensureAuth,
+  folderController.updateFolderName,
 );
 
 module.exports = indexRouter;
