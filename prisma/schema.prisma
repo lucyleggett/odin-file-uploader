@@ -29,7 +29,6 @@ model User {
 model File {
   id         String   @id
   name       String
-  url        String?
   uploadedAt DateTime @default(now())
   userId     Int
   sizeBytes  Int
@@ -42,12 +41,11 @@ model File {
 model Folder {
   id           Int      @id @default(autoincrement())
   name         String   @default("Untitled")
-  url          String?
   createdAt    DateTime @default(now())
   userId       Int
   author       User     @relation(fields: [userId], references: [id])
   files        File[]
-  parentFolder Folder?  @relation("FolderHierarchy", fields: [folderId], references: [id])
+  parentFolder Folder?  @relation("FolderHierarchy", fields: [parentId], references: [id])
   folders      Folder[] @relation("FolderHierarchy")
-  folderId     Int?
+  parentId     Int?
 }

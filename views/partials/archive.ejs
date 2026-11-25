@@ -4,14 +4,14 @@
     <% if ((folders && folders.length > 0) || (files && files.length > 0)) { %>
       
       <% if (folders && folders.length > 0) { %>
-        <% folders.forEach((folder) => { %>
-          <%- include("folder.ejs", { folder }) %>
+        <% folders.forEach((f) => { %>
+          <%- include("folder.ejs", { folder: f }) %>
         <% }) %>
       <% } %>
 
       <% if (files && files.length > 0) { %>
-        <% files.forEach((file) => { %>
-          <%- include("file.ejs", { file }) %>
+        <% files.forEach((doc) => { %>
+          <%- include("file.ejs", { file: doc }) %>
         <% }) %>
       <% } %>
 

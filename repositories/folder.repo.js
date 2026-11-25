@@ -1,21 +1,16 @@
 const prisma = require("../lib/prisma.js");
 
-exports.getAllFolders = async (userId) =>
-  await prisma.folder.findMany({
-    where: { userId },
-    include: { files: true },
-    orderBy: { createdAt: "desc" },
+exports.getAllFolders = (userId) =>
+  prisma.folder.findMany({
+    where: { userId, parentId: null },
+    include: { _count: { select: { files: true, folders: true } } },
+    orderBy: { name: "asc" },
   });
 
-exports.createFolder = async (userId, path) =>
-  await prisma.folder.create({
-    data: {
-      userId,
-      url: path,
-    },
-  });
+exports.createFolder = ({ name, userId, parentId }) =>
+  prisma.folder.create({ data: { name, userId, parentId } });
 
-exports.updateFolderName = async (folderId, userId, name) => {
+exports.updateFolderName = async ({ folderId, userId, name }) => {
   const result = await prisma.folder.updateMany({
     where: { id: folderId, userId },
     data: { name },
@@ -23,12 +18,14 @@ exports.updateFolderName = async (folderId, userId, name) => {
   return result.count > 0;
 };
 
-exports.findFolder = async (folderId, userId) => {
-  return await prisma.folder.findUnique({
+exports.findFolder = ({ folderId, userId }) =>
+  prisma.folder.findFirst({
     where: { userId, id: folderId },
     include: {
       files: true,
-      folders: true,
+      folders: {
+        include: { _count: { select: { files: true, folders: true } } },
+        orderBy: { name: "asc" },
+      },
     },
   });
-};

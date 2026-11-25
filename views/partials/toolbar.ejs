@@ -1,4 +1,6 @@
 <div class="toolbar-container">
-  <%- include("add-file-folder-form.ejs", { action: "/new-folder", buttonText: "Add new folder" }) %>
-  <%- include("add-file-folder-form.ejs", { action: "/new-file", buttonText: "Add new file" }) %>
+  <%- include('create-folder-form.ejs', {
+    action: `/folders/${locals.folder ? locals.folder.id : 'root'}/new-folder`,
+    buttonText: 'Create new folder'
+  }) %>
 </div>

@@ -1,7 +1,11 @@
+<% const contentsCount = folder._count.files + folder._count.folders %>
+
 <div class="folder-container">
-  <div class="folder icon-wrapper can-open" data-url="/folders/<%= folder.id %>/open">
+  <div class="folder icon-wrapper can-open" data-url="/folders/<%= folder.id %>">
     <i class="fa-regular fa-folder-closed"></i>
-    <p class="file-count"><%= folder.files.length %></p>
+    <% if (contentsCount > 0) { %>
+    <p class="file-count"><%= contentsCount %></p>
+    <% } %>
   </div>
   <small data-url="/folders/<%= folder.id %>/rename" class="editable"><%= folder.name %></small>
 </div>

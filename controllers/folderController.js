@@ -15,7 +15,10 @@ exports.loadFolder = async (req, res, next) => {
     return res.status(400).send("Invalid folder.");
   }
 
-  const folder = await folderRepo.findFolder(id, req.user.id);
+  const folder = await folderRepo.findFolder({
+    folderId: id,
+    userId: req.user.id,
+  });
   if (!folder) return res.status(404).send("Folder not found.");
 
   req.folder = folder;
@@ -23,52 +26,33 @@ exports.loadFolder = async (req, res, next) => {
 };
 
 exports.createNewFolder = async (req, res) => {
-  const path = "";
-  await folderRepo.createFolder(req.user.id, path);
-  res.redirect("/");
+  await folderRepo.createFolder({
+    name: "Untitled",
+    userId: req.user.id,
+    parentId: req.folder?.id ?? null,
+  });
+
+  res.redirect(req.folder ? `/folders/${req.folder.id}` : "/folders/root");
 };
 
 exports.updateFolderName = async (req, res) => {
-  const folderId = Number(req.params.folderId);
   const name = (req.body.name ?? "").trim();
 
-  if (!Number.isInteger(folderId) || !name || name.length > 100) {
-    return res.status(400).send("Invalid folder name.");
-  }
-
-  const updated = await folderRepo.updateFolderName(
-    folderId,
-    req.user.id,
+  const updated = await folderRepo.updateFolderName({
+    folderId: req.folder.id,
+    userId: req.user.id,
     name,
-  );
+  });
   if (!updated) return res.status(404).send("Folder not found.");
 };
 
 exports.openFolder = async (req, res) => {
-  const { folderId } = req.params;
-
-  if (folderId === "root") {
-    const [folders, files] = await Promise.all([
-      folderRepo.getAllFolders(req.user.id),
-      fileRepo.getRootFiles(req.user.id),
-    ]);
-    return indexController.renderIndex(req, res, {
-      contents: [{ folders }, { files }],
-    });
-  }
-  const id = Number(folderId);
-  const folder = Number.isInteger(id)
-    ? await folderRepo.findFolder(id, req.user.id)
-    : null;
-
-  if (!folder) {
-    return indexController.renderIndex(req, res, {
-      errors: { msg: "Folder not found." },
-    });
+  if (req.folder === null) {
+    return indexController.viewIndex(req, res);
   }
 
   indexController.renderIndex(req, res, {
-    contents: { folders: folder.folders, files: folder.files },
-    folder,
+    contents: { folders: req.folder.folders, files: req.folder.files },
+    folder: req.folder,
   });
 };

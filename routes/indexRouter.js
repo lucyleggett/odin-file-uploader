@@ -4,6 +4,7 @@ const folderController = require("../controllers/folderController");
 const fileController = require("../controllers/fileController");
 const indexRouter = Router();
 const upload = require("../config/multer.config");
+const { folder } = require("../lib/prisma");
 
 function ensureAuth(req, res, next) {
   if (req.isAuthenticated()) return next();
@@ -22,17 +23,24 @@ indexRouter.post(
   fileController.uploadFiles,
 );
 
-indexRouter.post("/new-folder", ensureAuth, folderController.createNewFolder);
+indexRouter.post(
+  "/folders/:folderId/new-folder",
+  ensureAuth,
+  folderController.loadFolder,
+  folderController.createNewFolder,
+);
 
 indexRouter.post(
   "/folders/:folderId/rename",
   ensureAuth,
+  folderController.loadFolder,
   folderController.updateFolderName,
 );
 
 indexRouter.get(
-  "/folders/:folderId/open",
+  "/folders/:folderId",
   ensureAuth,
+  folderController.loadFolder,
   folderController.openFolder,
 );
 
