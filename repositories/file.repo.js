@@ -27,3 +27,11 @@ exports.getRootFiles = async (userId) => {
     where: { userId, folderId: null },
   });
 };
+
+exports.updateFileName = async (fileId, userId, name) => {
+  const result = await prisma.file.updateMany({
+    where: { id: fileId, userId },
+    data: { name },
+  });
+  return result.count > 0;
+};

@@ -1,6 +1,7 @@
 const fileRepo = require("../repositories/file.repo");
 const { matchedData, body, validationResult } = require("express-validator");
 const { renderIndex } = require("./indexController");
+const { file } = require("../lib/prisma");
 
 const validateFiles = [
   body("name").trim().notEmpty().withMessage("Name is required."),
@@ -52,3 +53,15 @@ exports.uploadFiles = [
     }
   },
 ];
+
+exports.updateFileName = async (req, res) => {
+  const fileId = req.params.fileId;
+  const name = (req.body.name ?? "").trim();
+
+  if (!fileId || !name || name.length > 100) {
+    return res.status(400).send("Invalid file name.");
+  }
+
+  const updated = await fileRepo.updateFileName(fileId, req.user.id, name);
+  if (!updated) return res.status(404).send("File not found.");
+};

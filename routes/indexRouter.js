@@ -37,4 +37,10 @@ indexRouter.get(
   folderController.openFolder,
 );
 
+indexRouter.post(
+  "/files/:fileId/rename",
+  ensureAuth,
+  fileController.updateFileName,
+);
+
 module.exports = indexRouter;

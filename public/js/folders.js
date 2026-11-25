@@ -27,7 +27,9 @@ document.querySelectorAll(".editable").forEach((element) => {
       original = value;
     } catch (err) {
       element.textContent = original;
-      alert("Could not rename folder.");
+      element.classList.includes("folder")
+        ? alert("Could not rename folder.")
+        : alert("Could not rename file.");
     }
   });
 

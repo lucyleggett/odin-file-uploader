@@ -42,7 +42,6 @@ exports.updateFolderName = async (req, res) => {
     name,
   );
   if (!updated) return res.status(404).send("Folder not found.");
-  res.redirect("/");
 };
 
 exports.openFolder = async (req, res) => {

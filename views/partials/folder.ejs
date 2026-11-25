@@ -1,7 +1,7 @@
 <div class="folder-container">
-  <div class="icon-wrapper clickable" data-url="/folders/<%= folder.id %>/open">
+  <div class="folder icon-wrapper clickable" data-url="/folders/<%= folder.id %>/open">
     <i class="fa-regular fa-folder-closed"></i>
     <p class="file-count"><%= folder.files.length %></p>
   </div>
-  <small data-url="/folders/<%= folder.id %>" class="editable"><%= folder.name %></small>
+  <small data-url="/folders/<%= folder.id %>/rename" class="editable"><%= folder.name %></small>
 </div>
