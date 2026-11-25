@@ -299,7 +299,7 @@ nav > ul img {
   margin-bottom: 1em;
 }
 
-.clickable * {
+.can-open * {
   pointer-events: none;
 }
 

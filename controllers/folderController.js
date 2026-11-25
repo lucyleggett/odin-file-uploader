@@ -68,6 +68,7 @@ exports.openFolder = async (req, res) => {
   }
 
   indexController.renderIndex(req, res, {
-    contents: [{ folders: [] }, { files: folder.files }],
+    contents: { folders: folder.folders, files: folder.files },
+    folder,
   });
 };

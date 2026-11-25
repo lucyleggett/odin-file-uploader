@@ -24,9 +24,11 @@ exports.updateFolderName = async (folderId, userId, name) => {
 };
 
 exports.findFolder = async (folderId, userId) => {
-  const result = await prisma.folder.findFirst({
+  return await prisma.folder.findUnique({
     where: { userId, id: folderId },
-    include: { files: true },
+    include: {
+      files: true,
+      folders: true,
+    },
   });
-  return result.count > 0;
 };

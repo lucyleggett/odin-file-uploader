@@ -31,9 +31,8 @@ indexRouter.post(
 );
 
 indexRouter.get(
-  "/folders/:folderId",
+  "/folders/:folderId/open",
   ensureAuth,
-  folderController.loadFolder,
   folderController.openFolder,
 );
 
