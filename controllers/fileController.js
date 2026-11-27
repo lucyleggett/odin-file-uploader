@@ -3,7 +3,6 @@ const { matchedData, body, validationResult } = require("express-validator");
 const storage = require("../lib/storage");
 
 const validateFiles = [
-  body("name").trim().notEmpty().withMessage("Name is required."),
   body("files").custom((value, { req }) => {
     if (req.files.length < 1) {
       throw new Error("Please upload a file.");
@@ -20,7 +19,7 @@ exports.uploadFiles = [
     const valErrors = validationResult(req);
     if (!valErrors.isEmpty() || files.length === 0) {
       await storage.removeInvalidUploads(files);
-      return res.send("Error uploading file.");
+      return res.status(400).json({ error: "Error uploading file." });
     }
 
     const { name } = matchedData(req);
@@ -30,7 +29,7 @@ exports.uploadFiles = [
       try {
         await fileRepo.addFile({
           id: file.id,
-          name: files.length === 1 && name ? name : file.originalname,
+          name: file.originalname,
           storageKey: file.storageKey,
           userId: req.user.id,
           sizeBytes: file.size,
@@ -44,11 +43,9 @@ exports.uploadFiles = [
       }
     }
 
-    failed
-      ? res.send("Error uploading file")
-      : res.redirect(
-          req.folder ? `/folders/${req.folder.id}` : "/folders/root",
-        );
+    res
+      .status(failed ? 207 : 201)
+      .json({ failed, saved: files.length - failed });
   },
 ];
 

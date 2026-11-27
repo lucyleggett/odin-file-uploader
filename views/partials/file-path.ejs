@@ -1,8 +1,10 @@
 <div class="file-path">
-  <a href="/folders">/</a>
+  <a href="/folders">:</a>
+  <span>/</span>
   <% if (filePath && filePath.length > 0) { %>
   <% filePath.forEach(folder => { %>
-  <a href="/folders/<%= folder.id %>"><%= folder.name %> /</a>
+  <a href="/folders/<%= folder.id %>"><%= folder.name %></a>
+  <span>/</span>
   <% }) %>
   <% } %>
 </div>

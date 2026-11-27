@@ -1,23 +1,28 @@
 <div class="archive-container">
   <%- include("toolbar.ejs") %>
   <%- include("file-path.ejs") %>
+  <%- include('create-folder-form.ejs', {
+    action: `/folders/${locals.folder ? locals.folder.id : 'root'}/new-folder`,
+    buttonText: 'New folder'
+  }) %>
+
   <div class="folders-container">
     <% if ((folders && folders.length > 0) || (files && files.length > 0)) { %>
-      
-      <% if (folders && folders.length > 0) { %>
-        <% folders.forEach((f) => { %>
-          <%- include("folder.ejs", { folder: f }) %>
-        <% }) %>
-      <% } %>
 
-      <% if (files && files.length > 0) { %>
-        <% files.forEach((doc) => { %>
-          <%- include("file.ejs", { file: doc }) %>
-        <% }) %>
-      <% } %>
+    <% if (folders && folders.length > 0) { %>
+    <% folders.forEach((f) => { %>
+    <%- include("folder.ejs", { folder: f }) %>
+    <% }) %>
+    <% } %>
+
+    <% if (files && files.length > 0) { %>
+    <% files.forEach((doc) => { %>
+    <%- include("file.ejs", { file: doc }) %>
+    <% }) %>
+    <% } %>
 
     <% } else { %>
-      <p>No files found.</p>
+    <p>No files found.</p>
     <% } %>
   </div>
 </div>

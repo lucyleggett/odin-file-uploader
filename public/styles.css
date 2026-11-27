@@ -229,6 +229,7 @@ h3 {
   height: 100%;
   width: 100%;
   gap: 2em;
+  padding: 1em;
 }
 
 nav {
@@ -296,8 +297,55 @@ nav > ul img {
 
 .toolbar-container {
   display: flex;
+  flex-direction: column;
   gap: 1em;
-  margin-bottom: 1em;
+}
+
+.upload-delete-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  height: 200px;
+  gap: 1em;
+}
+
+#upload-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  text-align: center;
+  font-size: var(--fs-h2);
+  background-color: pink;
+}
+
+#upload-btn,
+.delete-area {
+  color: white;
+  outline: 2px solid white;
+  outline-offset: -22px;
+  border-radius: 25px;
+  box-shadow:
+    rgba(0, 0, 0, 0.05) 0px 0px 0px 1px,
+    rgb(209, 213, 219) 0px 0px 0px 1px inset;
+}
+
+.archive-container {
+  display: grid;
+  grid-template-rows: auto 60px auto 1fr;
+  gap: 1em;
+}
+
+.file-path {
+  align-self: center;
+  padding: 5px 10px;
+}
+
+.file-path a {
+  all: unset;
+  color: white;
+  background-color: #57585e;
+  border-radius: 9999px;
+  padding: 3px 10px;
 }
 
 .folder-container,
@@ -321,19 +369,27 @@ nav > ul img {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 100px;
-  height: 100px;
   background-color: var(--clr-secondary);
   opacity: 0.6;
-  border-radius: 20px;
 }
 
 .delete-area.active {
-  opacity: 1
+  opacity: 1;
 }
 
 .delete-area > svg {
   font-size: 30px;
+}
+
+.custom-btn {
+  display: inline-block;
+  cursor: pointer;
+}
+
+.sr-only:focus + .custom-btn,
+.custom-btn:hover {
+  background-color: #1d4ed8;
+  outline: 2px solid #93c5fd;
 }
 
 aside {
@@ -411,11 +467,6 @@ main > p {
 
 main > p {
   margin-bottom: 1em;
-}
-
-.index-container a {
-  text-decoration: none;
-  color: var(--clr-text-dark);
 }
 
 main {

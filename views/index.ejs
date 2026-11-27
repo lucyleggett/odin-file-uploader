@@ -17,7 +17,6 @@
     <%- include("partials/navbar.ejs") %>
 
     <div class="index-container">
-      <%- include("partials/upload-file-form.ejs", { folder }) %>
       <%- include("partials/archive.ejs", { folders: contents.folders, files: contents.files, filePath }) %>
     </div>
 
@@ -25,6 +24,7 @@
   </div>
 
   <script src="/js/files-folders.js"></script>
+  <script src="/js/file-input.js"></script>
 </body>
 
 </html>
