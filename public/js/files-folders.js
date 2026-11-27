@@ -45,7 +45,9 @@ document.querySelectorAll(".editable").forEach((element) => {
 });
 
 document.querySelectorAll(".can-open").forEach((element) => {
-  element.addEventListener("dblclick", async () => {
+  element.addEventListener("dblclick", (e) => {
+    if (e.target.closest(".editable")) return;
+
     window.location.href = element.dataset.url;
   });
 });
@@ -57,7 +59,6 @@ async function deleteItem(element) {
     const res = await fetch(`${url}/delete`, {
       method: "POST",
     });
-    console.log("response", res.status, res.ok);
     if (!res.ok) throw new Error(await res.text());
     (element.closest(".folder-container") ?? element).remove();
   } catch (err) {
@@ -72,7 +73,7 @@ const DRAG_THRESHOLD = 5;
 
 document.querySelectorAll(".draggable").forEach((element) => {
   element.addEventListener("pointerdown", (e) => {
-    if (e.button !== 0 || e.target.closest(".editable")) return; // don't drag from the name
+    if (e.button !== 0 || e.target.closest(".editable")) return;
 
     const startX = e.clientX;
     const startY = e.clientY;

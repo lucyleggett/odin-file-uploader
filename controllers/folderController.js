@@ -44,6 +44,10 @@ exports.updateFolderName = async (req, res) => {
     userId: req.user.id,
     name,
   });
+
+  const filePath = await exports.getFilePath(req.folder, req.user.id);
+  req.filePath = filePath;
+
   res.status(204).end();
 };
 
@@ -52,9 +56,12 @@ exports.openFolder = async (req, res) => {
     return indexController.viewIndex(req, res);
   }
 
+  const filePath = await exports.getFilePath(req.folder, req.user.id);
+
   indexController.renderIndex(req, res, {
     contents: { folders: req.folder.folders, files: req.folder.files },
     folder: req.folder,
+    filePath,
   });
 };
 
@@ -69,4 +76,21 @@ exports.deleteFolder = async (req, res) => {
 
   res.status(204).end();
   await storage.deleteMany(storageKeys);
+};
+
+exports.getFilePath = async (folder, userId) => {
+  if (!folder) return [];
+
+  const crumbs = [{ id: folder.id, name: folder.name }];
+  let parentId = folder.parentId;
+
+  while (parentId) {
+    const parent = await folderRepo.findFolderSummary(parentId, userId);
+    if (!parent) break;
+
+    crumbs.push({ id: parent.id, name: parent.name });
+    parentId = parent.parentId;
+  }
+
+  return crumbs.reverse();
 };

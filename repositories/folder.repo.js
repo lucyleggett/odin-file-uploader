@@ -62,3 +62,9 @@ exports.deleteFolderTree = (folderId, userId) =>
       storageKeys: files.map((f) => f.storageKey),
     };
   });
+
+exports.findFolderSummary = (id, userId) =>
+  prisma.folder.findFirst({
+    where: { id, userId },
+    select: { id: true, name: true, parentId: true },
+  });

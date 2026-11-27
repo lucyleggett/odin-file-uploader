@@ -18,7 +18,7 @@
 
     <div class="index-container">
       <%- include("partials/upload-file-form.ejs", { folder }) %>
-      <%- include("partials/archive.ejs", { folders: contents.folders, files: contents.files }) %>
+      <%- include("partials/archive.ejs", { folders: contents.folders, files: contents.files, filePath }) %>
     </div>
 
     <%- include("partials/footer.ejs") %>

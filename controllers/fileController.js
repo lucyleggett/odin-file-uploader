@@ -74,7 +74,6 @@ exports.deleteFile = async (req, res) => {
   );
   if (!deleted) return res.status(404).end();
 
-  console.log("Deleted:", deleted, "/n StorageKey:", storageKey);
   res.status(204).end();
   await storage.deleteMany([storageKey]);
 };

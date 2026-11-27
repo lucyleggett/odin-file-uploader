@@ -1,17 +1,21 @@
-const userRepo = require("../repositories/user.repo");
 const fileRepo = require("../repositories/file.repo");
 const folderRepo = require("../repositories/folder.repo");
-const { matchedData, body, validationResult } = require("express-validator");
 
 exports.renderIndex = (
   req,
   res,
-  { errors = {}, contents = { files: [], folders: [] }, folder = null } = {},
+  {
+    errors = {},
+    contents = { files: [], folders: [] },
+    folder = null,
+    filePath = [],
+  } = {},
 ) => {
   res.render("index", {
     errors,
     contents,
     folder,
+    filePath,
   });
 };
 
