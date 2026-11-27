@@ -37,6 +37,13 @@ indexRouter.post(
   folderController.updateFolderName,
 );
 
+indexRouter.post(
+  "/folders/:folderId/delete",
+  ensureAuth,
+  folderController.loadFolder,
+  folderController.deleteFolder,
+);
+
 indexRouter.get(
   "/folders/:folderId",
   ensureAuth,
@@ -48,6 +55,12 @@ indexRouter.post(
   "/files/:fileId/rename",
   ensureAuth,
   fileController.updateFileName,
+);
+
+indexRouter.post(
+  "/files/:fileId/delete",
+  ensureAuth,
+  fileController.deleteFile,
 );
 
 module.exports = indexRouter;

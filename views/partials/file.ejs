@@ -1,6 +1,8 @@
 <div class="file-container">
-  <div class="file icon-wrapper">
-    <i class="fa-solid fa-file"></i>
+  <div class="file-wrapper draggable" data-url="/files/<%= file.id %>">
+    <div class="file icon-wrapper">
+      <i class="fa-solid fa-file"></i>
+    </div>
+    <small data-url="/files/<%= file.id %>/rename" class="editable"><%= file.name %></small>
   </div>
-  <small data-url="/files/<%= file.id %>/rename" class="editable"><%= file.name %></small>
 </div>

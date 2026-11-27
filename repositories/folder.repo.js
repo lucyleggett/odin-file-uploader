@@ -29,3 +29,13 @@ exports.findFolder = ({ folderId, userId }) =>
       },
     },
   });
+
+exports.deleteFolder = async (folderId, userId) => {
+  const result = await prisma.folder.deleteMany({
+    where: {
+      id: folderId,
+      userId,
+    },
+  });
+  return result.count > 0;
+};

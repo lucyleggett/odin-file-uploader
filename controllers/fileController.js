@@ -65,3 +65,13 @@ exports.updateFileName = async (req, res) => {
   const updated = await fileRepo.updateFileName(fileId, req.user.id, name);
   if (!updated) return res.status(404).send("File not found.");
 };
+
+exports.deleteFile = async (req, res) => {
+  const fileId = req.params.fileId;
+
+  if (!fileId) return res.status(400).send("File not found.");
+
+  const isDeleted = await fileRepo.deleteFile(fileId, req.user.id);
+
+  res.status(isDeleted ? 204 : 404).end();
+};

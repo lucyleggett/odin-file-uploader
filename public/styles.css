@@ -287,6 +287,7 @@ nav > ul img {
 .folders-container {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(auto, 100px));
+  min-width: 100%;
 }
 
 .icon-wrapper > svg {
@@ -299,8 +300,40 @@ nav > ul img {
   margin-bottom: 1em;
 }
 
-.can-open * {
-  pointer-events: none;
+.folder-container,
+.file-container {
+  position: relative;
+}
+
+.draggable {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.draggable:active {
+  cursor: grabbing;
+}
+
+.delete-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100px;
+  height: 100px;
+  background-color: var(--clr-secondary);
+  opacity: 0.6;
+  border-radius: 20px;
+}
+
+.delete-area.active {
+  opacity: 1
+}
+
+.delete-area > svg {
+  font-size: 30px;
 }
 
 aside {
@@ -604,7 +637,7 @@ footer a {
   border-width: 0;
 }
 
-@media (max-width: 600px) {
+/* @media (max-width: 600px) {
   .container {
     background-image: url(./images/universtock-GmF1ttRjl48-unsplash.jpg);
   }
@@ -667,4 +700,4 @@ footer a {
     white-space: nowrap;
     border-width: 0;
   }
-}
+} */

@@ -35,3 +35,13 @@ exports.updateFileName = async (fileId, userId, name) => {
   });
   return result.count > 0;
 };
+
+exports.deleteFile = async (fileId, userId) => {
+  const result = await prisma.file.deleteMany({
+    where: {
+      id: fileId,
+      userId,
+    },
+  });
+  return result.count > 0;
+};

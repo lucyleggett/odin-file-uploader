@@ -34,7 +34,7 @@ model File {
   sizeBytes  Int
   type       String?
   author     User     @relation(fields: [userId], references: [id])
-  folder     Folder?  @relation(fields: [folderId], references: [id])
+  folder     Folder?  @relation(fields: [folderId], references: [id], onDelete: Cascade)
   folderId   Int?
 }
 
@@ -45,7 +45,7 @@ model Folder {
   userId       Int
   author       User     @relation(fields: [userId], references: [id])
   files        File[]
-  parentFolder Folder?  @relation("FolderHierarchy", fields: [parentId], references: [id])
+  parentFolder Folder?  @relation("FolderHierarchy", fields: [parentId], references: [id], onDelete: Cascade)
   folders      Folder[] @relation("FolderHierarchy")
   parentId     Int?
 }

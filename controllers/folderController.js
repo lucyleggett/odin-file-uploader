@@ -38,12 +38,12 @@ exports.createNewFolder = async (req, res) => {
 exports.updateFolderName = async (req, res) => {
   const name = (req.body.name ?? "").trim();
 
-  const updated = await folderRepo.updateFolderName({
+  await folderRepo.updateFolderName({
     folderId: req.folder.id,
     userId: req.user.id,
     name,
   });
-  if (!updated) return res.status(404).send("Folder not found.");
+  res.status(204).end();
 };
 
 exports.openFolder = async (req, res) => {
@@ -55,4 +55,12 @@ exports.openFolder = async (req, res) => {
     contents: { folders: req.folder.folders, files: req.folder.files },
     folder: req.folder,
   });
+};
+
+exports.deleteFolder = async (req, res) => {
+  if (!req.folder) return res.status(400).send("Cannot delete root.");
+
+  const isDeleted = await folderRepo.deleteFolder(req.folder.id, req.user.id);
+
+  res.status(isDeleted ? 204 : 404).end();
 };
