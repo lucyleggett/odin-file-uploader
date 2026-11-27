@@ -1,7 +1,6 @@
 const fileRepo = require("../repositories/file.repo");
 const { matchedData, body, validationResult } = require("express-validator");
-const { renderIndex } = require("./indexController");
-const { file } = require("../lib/prisma");
+const storage = require("../lib/storage");
 
 const validateFiles = [
   body("name").trim().notEmpty().withMessage("Name is required."),
@@ -18,39 +17,38 @@ exports.uploadFiles = [
   async (req, res, next) => {
     const files = req.files ?? [];
 
-    try {
-      const valErrors = validationResult(req);
-      if (!valErrors.isEmpty() || files.length === 0) {
-        await Promise.all(files.map((f) => fs.unlink(f.path).catch(() => {})));
-        return res
-          .status(400)
-          .redirect(errors.length ? "/?error=upload" : "/?uploaded=1");
-      }
-
-      const { name } = matchedData(req);
-      let failed = 0;
-
-      for (const file of files) {
-        try {
-          await fileRepo.addFile({
-            id: file.id,
-            name: files.length === 1 && name ? name : file.originalname,
-            url: file.path,
-            userId: req.user.id,
-            sizeBytes: file.size,
-            type: file.extension,
-            folderId: req.folder?.id ?? null,
-          });
-        } catch (err) {
-          failed++;
-          await fs.unlink(file.path).catch(() => {});
-        }
-      }
-
-      res.redirect(failed ? "/?error=upload" : "/?uploaded=1");
-    } catch (err) {
-      next(err);
+    const valErrors = validationResult(req);
+    if (!valErrors.isEmpty() || files.length === 0) {
+      await storage.removeInvalidUploads(files);
+      return res.send("Error uploading file.");
     }
+
+    const { name } = matchedData(req);
+    let failed = 0;
+
+    for (const file of files) {
+      try {
+        await fileRepo.addFile({
+          id: file.id,
+          name: files.length === 1 && name ? name : file.originalname,
+          storageKey: file.storageKey,
+          userId: req.user.id,
+          sizeBytes: file.size,
+          type: file.extension,
+          folderId: req.folder?.id ?? null,
+        });
+      } catch (err) {
+        console.log(err);
+        failed++;
+        await storage.removeInvalidUploads([file]);
+      }
+    }
+
+    failed
+      ? res.send("Error uploading file")
+      : res.redirect(
+          req.folder ? `/folders/${req.folder.id}` : "/folders/root",
+        );
   },
 ];
 
@@ -68,10 +66,15 @@ exports.updateFileName = async (req, res) => {
 
 exports.deleteFile = async (req, res) => {
   const fileId = req.params.fileId;
-
   if (!fileId) return res.status(400).send("File not found.");
 
-  const isDeleted = await fileRepo.deleteFile(fileId, req.user.id);
+  const { deleted, storageKey } = await fileRepo.deleteFile(
+    fileId,
+    req.user.id,
+  );
+  if (!deleted) return res.status(404).end();
 
-  res.status(isDeleted ? 204 : 404).end();
+  console.log("Deleted:", deleted, "/n StorageKey:", storageKey);
+  res.status(204).end();
+  await storage.deleteMany([storageKey]);
 };

@@ -30,12 +30,35 @@ exports.findFolder = ({ folderId, userId }) =>
     },
   });
 
-exports.deleteFolder = async (folderId, userId) => {
-  const result = await prisma.folder.deleteMany({
-    where: {
-      id: folderId,
-      userId,
-    },
+async function getDescendantFolderIds(tx, rootId, userId) {
+  const rows = await tx.$queryRaw`
+    WITH RECURSIVE tree AS (
+      SELECT "id" FROM "Folder"
+      WHERE "id" = ${rootId} AND "userId" = ${userId}
+      UNION ALL
+      SELECT f."id" FROM "Folder" f
+      JOIN tree t ON f."parentId" = t."id"
+    )
+    SELECT "id" FROM tree
+  `;
+  return rows.map((r) => r.id);
+}
+
+exports.deleteFolderTree = (folderId, userId) =>
+  prisma.$transaction(async (tx) => {
+    const folderIds = await getDescendantFolderIds(tx, folderId, userId);
+
+    const files = await tx.file.findMany({
+      where: { folderId: { in: folderIds }, userId },
+      select: { storageKey: true },
+    });
+
+    const result = await tx.folder.deleteMany({
+      where: { id: folderId, userId },
+    });
+
+    return {
+      deleted: result.count > 0,
+      storageKeys: files.map((f) => f.storageKey),
+    };
   });
-  return result.count > 0;
-};

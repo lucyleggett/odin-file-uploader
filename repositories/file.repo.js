@@ -3,20 +3,20 @@ const prisma = require("../lib/prisma.js");
 exports.addFile = async ({
   id,
   name,
-  url,
+  storageKey,
+  userId,
   sizeBytes,
   type,
-  userId,
   folderId,
 }) => {
   return await prisma.file.create({
     data: {
       id,
       name,
-      url,
+      storageKey,
+      userId,
       sizeBytes,
       type,
-      userId,
       folderId,
     },
   });
@@ -36,12 +36,24 @@ exports.updateFileName = async (fileId, userId, name) => {
   return result.count > 0;
 };
 
-exports.deleteFile = async (fileId, userId) => {
-  const result = await prisma.file.deleteMany({
-    where: {
-      id: fileId,
-      userId,
-    },
+exports.deleteFile = (fileId, userId) =>
+  prisma.$transaction(async (tx) => {
+    const file = await tx.file.findUnique({
+      where: {
+        id: fileId,
+        userId,
+      },
+    });
+
+    const result = await tx.file.deleteMany({
+      where: {
+        id: fileId,
+        userId,
+      },
+    });
+
+    return {
+      deleted: result.count > 0,
+      storageKey: file.storageKey,
+    };
   });
-  return result.count > 0;
-};

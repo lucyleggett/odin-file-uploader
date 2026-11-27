@@ -31,6 +31,7 @@ model File {
   name       String
   uploadedAt DateTime @default(now())
   userId     Int
+  storageKey String
   sizeBytes  Int
   type       String?
   author     User     @relation(fields: [userId], references: [id])

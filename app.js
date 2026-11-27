@@ -46,6 +46,9 @@ app.use("/", authRouter);
 app.use("/", indexRouter);
 
 app.use((err, req, res, next) => {
+  if (err.code === "LIMIT_FILE_SIZE") {
+    return res.status(413).send("File is too large.");
+  }
   console.error(err);
   res.status(err.statusCode || 500).send(err.message);
 });

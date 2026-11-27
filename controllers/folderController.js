@@ -1,6 +1,7 @@
 const folderRepo = require("../repositories/folder.repo");
 const { matchedData, body, validationResult } = require("express-validator");
 const indexController = require("./indexController");
+const storage = require("../lib/storage");
 
 exports.loadFolder = async (req, res, next) => {
   const { folderId } = req.params;
@@ -60,7 +61,12 @@ exports.openFolder = async (req, res) => {
 exports.deleteFolder = async (req, res) => {
   if (!req.folder) return res.status(400).send("Cannot delete root.");
 
-  const isDeleted = await folderRepo.deleteFolder(req.folder.id, req.user.id);
+  const { deleted, storageKeys } = await folderRepo.deleteFolderTree(
+    req.folder.id,
+    req.user.id,
+  );
+  if (!deleted) return res.status(404).end();
 
-  res.status(isDeleted ? 204 : 404).end();
+  res.status(204).end();
+  await storage.deleteMany(storageKeys);
 };
