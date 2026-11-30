@@ -57,3 +57,11 @@ exports.deleteFile = (fileId, userId) =>
       storageKey: file.storageKey,
     };
   });
+
+exports.getFile = async (fileId, userId) =>
+  await prisma.file.findUnique({
+    where: {
+      id: fileId,
+      userId,
+    },
+  });

@@ -23,6 +23,7 @@ exports.loadFolder = async (req, res, next) => {
   if (!folder) return res.status(404).send("Folder not found.");
 
   req.folder = folder;
+
   next();
 };
 

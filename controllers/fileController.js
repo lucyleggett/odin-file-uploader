@@ -74,3 +74,12 @@ exports.deleteFile = async (req, res) => {
   res.status(204).end();
   await storage.deleteMany([storageKey]);
 };
+
+exports.getFile = async (req, res) => {
+  const fileId = req.params.fileId;
+  if (!fileId) return res.status(400).send("File not found.");
+
+  const file = await fileRepo.getFile(fileId, req.user.id);
+  if (!file) return res.status(404).send("File not found.");
+  return file;
+};

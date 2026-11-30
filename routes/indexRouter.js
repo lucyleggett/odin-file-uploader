@@ -60,4 +60,6 @@ indexRouter.post(
   fileController.deleteFile,
 );
 
+indexRouter.get("/files/:fileId/info", ensureAuth, fileController.getFile);
+
 module.exports = indexRouter;

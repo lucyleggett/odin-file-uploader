@@ -24,6 +24,7 @@ exports.viewIndex = async (req, res) => {
     folderRepo.getAllFolders(req.user.id),
     fileRepo.getRootFiles(req.user.id),
   ]);
+
   exports.renderIndex(req, res, {
     contents: { folders, files },
   });

@@ -1,3 +1,14 @@
+const formatBytes = (n) => {
+  if (n < 1024) return `${n} B`;
+  const units = ["KB", "MB", "GB", "TB"];
+  let i = -1;
+  do {
+    n /= 1024;
+    i++;
+  } while (n >= 1024 && i < units.length - 1);
+  return `${n.toFixed(1)} ${units[i]}`;
+};
+
 document.querySelectorAll(".editable").forEach((element) => {
   const url = element.dataset.url;
   let original = element.textContent.trim();
@@ -130,4 +141,30 @@ document.querySelectorAll(".draggable").forEach((element) => {
     window.addEventListener("pointerup", onUp);
     window.addEventListener("pointercancel", onCancel);
   });
+});
+
+document.querySelectorAll(".file-container").forEach((element) => {
+  element.addEventListener("click", async (e) => {
+    if (e.button !== 0 || e.target.closest(".editable")) return;
+
+    const infoMenu = document.querySelector("#file-info");
+
+    const fileEl = e.target.closest(".file-wrapper");
+    if (!fileEl) return;
+    const { name, type, size, created } = fileEl.dataset;
+
+    infoMenu.querySelector(".info-name").textContent = name;
+    infoMenu.querySelector(".info-type").textContent = type;
+    infoMenu.querySelector(".info-size").textContent = formatBytes(size);
+    infoMenu.querySelector(".info-created").textContent = created;
+
+    infoMenu.hidden = false;
+  });
+});
+
+document.querySelector("#file-info .close").addEventListener("click", (e) => {
+  e.preventDefault();
+
+  const infoMenu = document.querySelector("#file-info");
+  infoMenu.hidden = true;
 });
