@@ -1,13 +1,12 @@
 <nav>
   <div class="logo">
-    <i class="fa-regular fa-comments"></i>
+    <img src="/images/pigeon.png" alt="Pigeon">
     <h1>pigeon</h1>
   </div>
 
   <ul>
     <% if (locals.user) { %>
-    <li class="wide-media">Welcome back, <strong><%= locals.user.username %></strong>!</li>
-    <li class="narrow-media"><strong><%= locals.user.username %></strong></li>
+    <li><strong><%= locals.user.username %></strong></li>
     <li>
       <a href="/log-out" aria-role="button" aria-label="Log out">
         <img src="/images/log-out-01-svgrepo-com.svg" alt="Log out">

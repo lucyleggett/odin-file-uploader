@@ -1,7 +1,9 @@
 <div class="toolbar-container">
   <div class="upload-delete-container">
     <div class="upload-container" data-url="/folders/<%= locals.folder ? folder.id : 'root' %>/upload">
-      <label for="files" id="upload-btn" class="custom-btn">Upload file</label>
+      <label for="files" id="upload-btn" class="custom-btn">
+        <i class="fa-solid fa-upload"></i>
+      </label>
       <input type="file" name="files" id="files" class="sr-only">
       <p id="status" aria-live="polite"></p>
     </div>

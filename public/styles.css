@@ -1,9 +1,8 @@
 :root {
-  --clr-primary: rgba(178, 63, 175);
+  --clr-primary: rgba(191, 189, 217);
   --clr-secondary: rgba(112, 138, 208);
-  --clr-tertiary: rgba(219, 127, 67);
-  --clr-tertiary-dark: rgba(125, 29, 78);
-  --clr-bg: rgba(237, 201, 239);
+  --clr-tertiary: rgba(240, 217, 210);
+  --clr-bg: rgb(42, 30, 50);
 
   --clr-text-dark: black;
   --clr-text-light: white;
@@ -22,10 +21,8 @@
     inset -2px -2px 6px rgba(255, 255, 255, 0.15),
     0 12px 32px rgba(0, 0, 0, 0.25);
   --box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.2),
-    inset 1px 1px 4px rgba(255, 255, 255, 0.195),
-    inset -2px -2px 6px rgba(255, 255, 255, 0.15),
-    rgba(0, 0, 0, 0.1) 0px 10px 15px, rgba(0, 0, 0, 0.1) 0px 6px 6px;
+    rgba(255, 255, 255, 0.804) 0px 0px 0px 1px,
+    rgb(209, 213, 219) 0px 0px 0px 1px inset;
   --input-shadow:
     rgba(211, 211, 231, 0.125) 0px 30px 60px -12px inset,
     rgba(71, 70, 70, 0.3) 0px 18px 36px -18px inset;
@@ -88,8 +85,16 @@ select {
   font: inherit;
 }
 
-button {
+button,
+.button {
   cursor: pointer;
+  background-color: transparent;
+  text-decoration: none;
+  color: var(--clr-text-light);
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 5px;
+  border-color: transparent;
 }
 
 p,
@@ -109,6 +114,8 @@ p {
 body {
   font-size: var(--fs-body);
   line-height: 1.25;
+  background-color: var(--clr-bg);
+  color: var(--clr-text-light);
 }
 
 h1 {
@@ -244,7 +251,6 @@ nav {
 
 nav h1 {
   margin: 0 5px;
-  color: var(--clr-text-dark);
 }
 
 nav img,
@@ -274,11 +280,11 @@ nav > ul {
 
 nav > ul > li,
 nav > ul > li > a {
+  color: var(--clr-text-light);
   text-decoration: none;
   font-size: 18px;
   height: 100%;
   display: block;
-  color: var(--clr-text-dark);
 }
 
 nav > ul img {
@@ -288,6 +294,7 @@ nav > ul img {
 .folders-container {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(auto, 100px));
+  gap: 10px;
   min-width: 100%;
 }
 
@@ -315,18 +322,35 @@ nav > ul img {
   height: 100%;
   text-align: center;
   font-size: var(--fs-h2);
-  background-color: pink;
+  background-color: var(--clr-primary);
+}
+
+#upload-btn.active {
+  background-color: rgb(161, 158, 213);
 }
 
 #upload-btn,
 .delete-area {
+  position: relative;
   color: white;
-  outline: 2px solid white;
-  outline-offset: -22px;
-  border-radius: 25px;
-  box-shadow:
-    rgba(0, 0, 0, 0.05) 0px 0px 0px 1px,
-    rgb(209, 213, 219) 0px 0px 0px 1px inset;
+  border-radius: 15px;
+  box-shadow: var(--box-shadow);
+}
+
+#upload-btn::after,
+.delete-area::after {
+  position: absolute;
+  height: calc(100% - 30px);
+  width: calc(100% - 30px);
+  content: "";
+  border: 2px solid rgba(255, 255, 255, 0.751);
+  border-radius: 10px;
+}
+
+#upload-btn svg,
+.delete-area svg {
+  color: var(--clr-bg);
+  font-size: 40px;
 }
 
 .archive-container {
@@ -354,22 +378,54 @@ nav > ul img {
 }
 
 .archive-container aside {
+  position: relative;
   grid-area: 4 / 2 / -1 / -1;
   display: flex;
   flex-direction: column;
-  width: 200px;
+  justify-content: center;
+  align-items: center;
+  width: 220px;
   gap: 1em;
+  background-color: color-mix(in srgb, var(--clr-bg) 80%, white 20%);
+  padding: 5px 10px;
+  border-radius: 10px;
+  box-shadow:
+    rgba(108, 108, 108, 0.434) 0px 2px 5px 0px,
+    rgba(255, 255, 255, 0.413) 0px 1px 1px 0px;
 }
 
 .archive-container aside[hidden] {
   display: none;
 }
 
+.archive-container aside h3 {
+  margin-top: 0.5em;
+  width: 100%;
+}
+
+.archive-container aside .close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  height: 20px;
+  width: 20px;
+  padding: 0;
+  font-size: 20px;
+  background-color: transparent;
+  color: var(--clr-text-light);
+  border: none;
+}
+
 .archive-container aside dl {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: 60px 1fr;
   gap: 10px;
+  width: 100%;
   font-size: 14px;
+}
+
+.archive-container aside .download {
+  font-size: 20px;
 }
 
 .file-path {
@@ -379,8 +435,8 @@ nav > ul img {
 
 .file-path a {
   all: unset;
-  color: white;
-  background-color: #57585e;
+  color: --clr-text-light;
+  background-color: color-mix(in srgb, var(--clr-primary) 20%, transparent 80%);
   border-radius: 9999px;
   padding: 3px 10px;
 }
@@ -388,6 +444,31 @@ nav > ul img {
 .folder-container,
 .file-container {
   position: relative;
+}
+
+.file-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  gap: 0.5em;
+  width: 100px;
+  height: fit-content;
+}
+
+.file-wrapper small {
+  width: fit-content;
+  height: fit-content;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  color: color-mix(in srgb, var(--clr-text-light) 70%, transparent 30%);
+  background-color: color-mix(in srgb, var(--clr-primary) 20%, transparent 80%);
+  border-radius: 5px;
+  padding: 2px;
 }
 
 .draggable {
@@ -406,16 +487,11 @@ nav > ul img {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: var(--clr-secondary);
-  opacity: 0.6;
+  background-color: var(--clr-tertiary);
 }
 
 .delete-area.active {
-  opacity: 1;
-}
-
-.delete-area > svg {
-  font-size: 30px;
+  background-color: rgb(244, 197, 183);
 }
 
 .custom-btn {
@@ -436,15 +512,14 @@ footer {
   justify-content: space-between;
   width: 100%;
   font-size: var(--fs-footer);
-  color: var(--clr-text-dark);
-  background-color: color-mix(in srgb, var(--clr-bg) 30%, transparent 70%);
+  background-color: color-mix(in srgb, var(--clr-primary) 30%, transparent 70%);
   padding: 1em 2em;
   margin-top: auto;
 }
 
 footer a {
-  color: var(--clr-text-dark);
   text-decoration: none;
+  color: var(--clr-text-light);
 }
 
 .links {
