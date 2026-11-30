@@ -58,7 +58,7 @@ exports.deleteFile = (fileId, userId) =>
     };
   });
 
-exports.getFile = async (fileId, userId) =>
+exports.findFile = async (fileId, userId) =>
   await prisma.file.findUnique({
     where: {
       id: fileId,

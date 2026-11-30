@@ -151,13 +151,13 @@ document.querySelectorAll(".file-container").forEach((element) => {
 
     const fileEl = e.target.closest(".file-wrapper");
     if (!fileEl) return;
-    const { name, type, size, created } = fileEl.dataset;
+    const { name, type, size, created, id } = fileEl.dataset;
 
     infoMenu.querySelector(".info-name").textContent = name;
     infoMenu.querySelector(".info-type").textContent = type;
     infoMenu.querySelector(".info-size").textContent = formatBytes(size);
     infoMenu.querySelector(".info-created").textContent = created;
-
+    infoMenu.querySelector(".download").href = `/files/${id}/download`;
     infoMenu.hidden = false;
   });
 });
