@@ -27,16 +27,18 @@ model User {
 }
 
 model File {
-  id         String   @id
-  name       String
-  uploadedAt DateTime @default(now())
-  userId     Int
-  storageKey String
-  sizeBytes  Int
-  type       String?
-  author     User     @relation(fields: [userId], references: [id])
-  folder     Folder?  @relation(fields: [folderId], references: [id], onDelete: Cascade)
-  folderId   Int?
+  id           String   @id
+  name         String
+  uploadedAt   DateTime @default(now())
+  userId       Int
+  storageKey   String
+  url          String
+  sizeBytes    Int
+  resourceType String
+  fileType     String
+  author       User     @relation(fields: [userId], references: [id])
+  folder       Folder?  @relation(fields: [folderId], references: [id], onDelete: Cascade)
+  folderId     Int?
 }
 
 model Folder {

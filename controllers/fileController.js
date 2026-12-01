@@ -13,39 +13,40 @@ const validateFiles = [
 
 exports.uploadFiles = [
   validateFiles,
-  async (req, res, next) => {
+  async (req, res) => {
     const files = req.files ?? [];
 
     const valErrors = validationResult(req);
     if (!valErrors.isEmpty() || files.length === 0) {
-      await storage.removeInvalidUploads(files);
-      return res.status(400).json({ error: "Error uploading file." });
+      return res.status(400).json({ error: "Error uploading file(s)." });
     }
 
-    const { name } = matchedData(req);
-    let failed = 0;
+    let saved = 0;
 
     for (const file of files) {
       try {
         await fileRepo.addFile({
           id: file.id,
           name: file.originalname,
-          storageKey: file.storageKey,
+          storageKey: file.filename,
+          url: file.path,
           userId: req.user.id,
           sizeBytes: file.size,
-          type: file.extension,
+          resourceType: file.mimetype.split("/")[0],
+          fileType: file.mimetype.split("/").pop(),
           folderId: req.folder?.id ?? null,
         });
+        saved++;
       } catch (err) {
         console.log(err);
-        failed++;
-        await storage.removeInvalidUploads([file]);
+        await storage.deleteRemote(file.filename, file.resourceType);
       }
     }
 
+    const failed = files.length - saved;
     res
-      .status(failed ? 207 : 201)
-      .json({ failed, saved: files.length - failed });
+      .status(failed === 0 ? 201 : saved === 0 ? 502 : 207)
+      .json({ saved, failed });
   },
 ];
 
