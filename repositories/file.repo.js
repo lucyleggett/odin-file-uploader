@@ -61,6 +61,7 @@ exports.deleteFile = (fileId, userId) =>
     return {
       deleted: result.count > 0,
       storageKey: file.storageKey,
+      resourceType: file.resourceType,
     };
   });
 

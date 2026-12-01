@@ -1,5 +1,5 @@
 <div class="file-container">
-  <div class="file-wrapper draggable" data-url="/files/<%= file.id %>/delete" data-id="<%= file.id %>" data-name="<%= file.name %>" data-type="<%= file.type %>" data-size="<%= file.sizeBytes %>" data-created="<%= file.uploadedAt.toISOString() %>">
+  <div class="file-wrapper draggable" data-cloudinaryUrl="<%= file.url %>" data-deleteUrl="/files/<%= file.id %>" data-id="<%= file.id %>" data-name="<%= file.name %>" data-resourceType="<%= file.resourceType %>" data-fileType="<%= file.fileType %>" data-size="<%= file.sizeBytes %>" data-created="<%= file.uploadedAt.toISOString() %>">
     <div class="file icon-wrapper">
       <i class="fa-solid fa-file"></i>
     </div>

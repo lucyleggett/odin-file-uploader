@@ -64,7 +64,7 @@ document.querySelectorAll(".can-open").forEach((element) => {
 });
 
 async function deleteItem(element) {
-  const url = element.dataset.url;
+  const url = element.dataset.deleteUrl;
 
   try {
     const res = await fetch(`${url}/delete`, {
@@ -79,7 +79,25 @@ async function deleteItem(element) {
   }
 }
 
-const deleteArea = document.querySelector(".delete-area");
+const uploadArea = document.querySelector(".folders-container");
+uploadArea.addEventListener("dragover", (e) => {
+  e.preventDefault();
+  uploadArea.classList.toggle("active");
+});
+
+uploadArea.addEventListener("dragleave", () => {
+  uploadArea.classList.remove("active");
+});
+
+uploadArea.addEventListener("drop", (e) => {
+  e.preventDefault();
+  uploadArea.classList.remove("active");
+
+  const files = e.dataTransfer.files;
+  console.log(files);
+});
+
+const deleteArea = document.querySelector(".delete.button");
 const DRAG_THRESHOLD = 5;
 
 document.querySelectorAll(".draggable").forEach((element) => {
@@ -151,13 +169,18 @@ document.querySelectorAll(".file-container").forEach((element) => {
 
     const fileEl = e.target.closest(".file-wrapper");
     if (!fileEl) return;
-    const { name, type, size, created, id } = fileEl.dataset;
+
+    const { name, resourcetype, filetype, size, created, cloudinaryurl } =
+      fileEl.dataset;
+
+    const rootName = name.split(".")[0];
 
     infoMenu.querySelector(".info-name").textContent = name;
-    infoMenu.querySelector(".info-type").textContent = type;
+    infoMenu.querySelector(".info-type").textContent = filetype;
     infoMenu.querySelector(".info-size").textContent = formatBytes(size);
     infoMenu.querySelector(".info-created").textContent = created;
-    infoMenu.querySelector(".download").href = `/files/${id}/download`;
+    infoMenu.querySelector(".download").href =
+      `https://res.cloudinary.com/vi92lf1o/${resourcetype}/fetch/fl_attachment:${rootName}/${cloudinaryurl}`;
     infoMenu.hidden = false;
   });
 });
