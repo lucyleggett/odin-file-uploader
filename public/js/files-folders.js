@@ -79,24 +79,6 @@ async function deleteItem(element) {
   }
 }
 
-const uploadArea = document.querySelector(".folders-container");
-uploadArea.addEventListener("dragover", (e) => {
-  e.preventDefault();
-  uploadArea.classList.toggle("active");
-});
-
-uploadArea.addEventListener("dragleave", () => {
-  uploadArea.classList.remove("active");
-});
-
-uploadArea.addEventListener("drop", (e) => {
-  e.preventDefault();
-  uploadArea.classList.remove("active");
-
-  const files = e.dataTransfer.files;
-  console.log(files);
-});
-
 const deleteArea = document.querySelector(".delete.button");
 const DRAG_THRESHOLD = 5;
 

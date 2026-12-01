@@ -299,14 +299,11 @@ nav > ul img {
   height: 100%;
   min-width: 100%;
   border-radius: 15px;
+  padding: 1em 0.5em;
 }
 
 .folders-container.active {
-  background-color: color-mix(
-    in srgb,
-    var(--clr-primary) 20%,
-    color transparent 80%
-  );
+  background-color: color-mix(in srgb, var(--clr-primary) 5%, transparent 95%);
 }
 
 .icon-wrapper > svg {
