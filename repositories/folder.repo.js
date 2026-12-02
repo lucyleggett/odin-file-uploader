@@ -30,6 +30,9 @@ exports.findFolder = ({ folderId, userId }) =>
     },
   });
 
+exports.findFolderByParent = ({ userId, parentId, name }) =>
+  prisma.folder.findFirst({ where: { userId, parentId, name } });
+
 async function getDescendantFolderIds(tx, rootId, userId) {
   const rows = await tx.$queryRaw`
     WITH RECURSIVE tree AS (
