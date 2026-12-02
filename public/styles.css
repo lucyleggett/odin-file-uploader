@@ -23,6 +23,7 @@
   --box-shadow:
     rgba(255, 255, 255, 0.804) 0px 0px 0px 1px,
     rgb(209, 213, 219) 0px 0px 0px 1px inset;
+  --container-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
   --input-shadow:
     rgba(211, 211, 231, 0.125) 0px 30px 60px -12px inset,
     rgba(71, 70, 70, 0.3) 0px 18px 36px -18px inset;
@@ -233,6 +234,8 @@ h3 {
   flex: 1;
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  align-items: center;
   height: 100%;
   width: 100%;
   gap: 2em;
@@ -247,6 +250,7 @@ nav {
   width: 100%;
   align-self: flex-end;
   padding: 2em 2em 1em 2em;
+  color: var(--clr-primary);
 }
 
 nav h1 {
@@ -280,7 +284,7 @@ nav > ul {
 
 nav > ul > li,
 nav > ul > li > a {
-  color: var(--clr-text-light);
+  color: var(--clr-primary);
   text-decoration: none;
   font-size: 18px;
   height: 100%;
@@ -292,6 +296,7 @@ nav > ul img {
 }
 
 .folders-container {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(auto, 100px));
   grid-template-rows: repeat(auto-fit, minmax(auto, 95px));
@@ -300,10 +305,32 @@ nav > ul img {
   min-width: 100%;
   border-radius: 15px;
   padding: 1em 0.5em;
+  border: 2px dashed transparent;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+  background-color: color-mix(in srgb, var(--clr-primary) 5%, transparent 95%);
+  box-shadow: var(--container-shadow);
+}
+
+.folders-container:empty::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  content: "Drag and drop to upload";
+  color: color-mix(in srgb, var(--clr-primary) 20%, transparent 80%);
+  pointer-events: none;
+  white-space: nowrap;
 }
 
 .folders-container.active {
-  background-color: color-mix(in srgb, var(--clr-primary) 5%, transparent 95%);
+  border-color: var(--clr-primary);
+  background-color: color-mix(in srgb, var(--clr-primary) 10%, transparent 90%);
+}
+
+.folders-container.active:empty::after {
+  color: color-mix(in srgb, var(--clr-primary) 60%, transparent 40%);
 }
 
 .icon-wrapper > svg {
@@ -323,7 +350,9 @@ nav > ul img {
   grid-template-rows: auto auto 1fr;
   grid-template-columns: 1fr auto;
   gap: 1em;
+  padding: 0 1em 1em 1em;
   width: 100%;
+  max-width: 1000px;
 }
 
 .archive-container .toolbar-container {
@@ -340,15 +369,17 @@ nav > ul img {
 
 .archive-container aside {
   position: relative;
-  grid-area: 4 / 2 / -1 / -1;
+  grid-area: 3 / 2 / -1 / -1;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  height: fit-content;
   width: 220px;
   gap: 1em;
   background-color: color-mix(in srgb, var(--clr-bg) 80%, white 20%);
   padding: 5px 10px;
+  margin: 1em;
   border-radius: 10px;
   box-shadow:
     rgba(108, 108, 108, 0.434) 0px 2px 5px 0px,
