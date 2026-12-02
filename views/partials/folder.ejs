@@ -5,7 +5,9 @@
     <div class="folder icon-wrapper">
       <i class="fa-regular fa-folder-closed"></i>
       <% if (contentsCount > 0) { %>
-      <p class="file-count"><%= contentsCount %></p>
+      <div class="file-count">
+        <p><%= contentsCount %></p>
+      </div>
       <% } %>
     </div>
     <small data-url="/folders/<%= folder.id %>/rename" class="editable"><%= folder.name %></small>

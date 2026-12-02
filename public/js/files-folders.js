@@ -81,6 +81,7 @@ async function deleteItem(element) {
 
 const deleteArea = document.querySelector(".delete.button");
 const DRAG_THRESHOLD = 5;
+let justDragged = false;
 
 document.querySelectorAll(".draggable").forEach((element) => {
   element.addEventListener("pointerdown", (e) => {
@@ -95,6 +96,20 @@ document.querySelectorAll(".draggable").forEach((element) => {
       return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
     };
 
+    const NEAR_RADIUS = 200;
+    const MIN_SCALE = 0.4;
+
+    const scaleFor = (x, y) => {
+      const r = deleteArea.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      const dist = Math.hypot(x - cx, y - cy);
+
+      if (dist >= NEAR_RADIUS) return 1;
+      const t = dist / NEAR_RADIUS;
+      return MIN_SCALE + (1 - MIN_SCALE) * t;
+    };
+
     const onMove = (e) => {
       const dx = e.clientX - startX;
       const dy = e.clientY - startY;
@@ -103,13 +118,15 @@ document.querySelectorAll(".draggable").forEach((element) => {
         if (Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
         dragging = true;
         element.classList.add("dragging");
+        deleteArea.classList.toggle("active");
       }
 
-      element.style.transform = `translate(${dx}px, ${dy}px)`;
-      deleteArea.classList.toggle(
-        "active",
-        overDeleteArea(e.clientX, e.clientY),
-      );
+      const scale = scaleFor(e.clientX, e.clientY);
+      const box = element.getBoundingClientRect();
+      element.style.transformOrigin = `${e.clientX - box.left}px ${e.clientY - box.top}px`;
+      element.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
+
+      deleteArea.classList.toggle(overDeleteArea(e.clientX, e.clientY));
     };
 
     const finish = async (e, cancelled) => {
@@ -121,6 +138,9 @@ document.querySelectorAll(".draggable").forEach((element) => {
       if (!dragging) return;
       element.classList.remove("dragging");
 
+      justDragged = true;
+      setTimeout(() => (justDragged = false), 0);
+
       const droppedOnDelete =
         !cancelled && overDeleteArea(e.clientX, e.clientY);
 
@@ -130,7 +150,14 @@ document.querySelectorAll(".draggable").forEach((element) => {
       ) {
         await deleteItem(element);
       } else {
+        element.classList.add("returning");
         element.style.transform = "";
+        element.style.transformOrigin = "";
+        element.addEventListener(
+          "transitionend",
+          () => element.classList.remove("returning"),
+          { once: true },
+        );
       }
     };
 
@@ -146,6 +173,10 @@ document.querySelectorAll(".draggable").forEach((element) => {
 document.querySelectorAll(".file-container").forEach((element) => {
   element.addEventListener("click", async (e) => {
     if (e.button !== 0 || e.target.closest(".editable")) return;
+    if (justDragged) {
+      justDragged = false;
+      return;
+    }
 
     const infoMenu = document.querySelector("#file-info");
 

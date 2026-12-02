@@ -2,7 +2,7 @@
   <%- include("toolbar.ejs") %>
   <%- include("file-path.ejs") %>
 
-  <div class="folders-container" data-url="/folders/<%= locals.folder ? folder.id : 'root' %>/upload">
+  <div class="folders-container <%= (!folders?.length && !files?.length) ? 'is-empty' : '' %>" data-url="/folders/<%= locals.folder ? folder.id : 'root' %>/upload">
 
     <% if ((folders && folders.length > 0) || (files && files.length > 0)) { %>
 
@@ -18,8 +18,6 @@
     <% }) %>
     <% } %>
 
-    <% } else { %>
-    <p>No files found.</p>
     <% } %>
   </div>
 

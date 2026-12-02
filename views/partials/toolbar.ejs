@@ -1,19 +1,29 @@
 <div class="toolbar-container">
-  <form action=`/folders/${locals.folder ? locals.folder.id : 'root' }/new-folder` method="post">
+  <form action="/folders/<%= locals.folder ? locals.folder.id : 'root' %>/new-folder" method="post">
     <button type="submit">
       <i class="fa-regular fa-folder-closed"></i>
       New folder
     </button>
   </form>
   <div class="upload button" data-url="/folders/<%= locals.folder ? folder.id : 'root' %>/upload">
-    <label for="files" id="upload-btn" class="custom-btn">
+    <label for="files" id="upload-btn">
       <i class="fa-solid fa-upload"></i>
       Upload
     </label>
     <input type="file" name="files" id="files" class="sr-only" multiple>
     <p id="status" aria-live="polite"></p>
   </div>
-  <div class="delete button">
-    <i class="fa-solid fa-trash-can"></i>
+  <div class="delete button" aria-label="Delete">
+    <svg class="bin" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
+      <path fill-rule="evenodd" d="
+    M72 160h304l-20.5 276.5A48 48 0 0 1 307.6 480H140.4a48 48 0 0 1-47.9-43.5z
+    M148 224a12 12 0 0 1 24 0v176a12 12 0 0 1-24 0z
+    M212 224a12 12 0 0 1 24 0v176a12 12 0 0 1-24 0z
+    M276 224a12 12 0 0 1 24 0v176a12 12 0 0 1-24 0z" />
+      <g class="bin-lid">
+        <path d="M184 100V80a28 28 0 0 1 28-28h24a28 28 0 0 1 28 28v20z" />
+        <path d="M56 100h336a18 18 0 0 1 0 36H56a18 18 0 0 1 0-36z" />
+      </g>
+    </svg>
   </div>
 </div>

@@ -87,7 +87,12 @@ select {
 }
 
 button,
-.button {
+.button,
+#upload-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  border: none;
   cursor: pointer;
   background-color: transparent;
   text-decoration: none;
@@ -313,7 +318,7 @@ nav > ul img {
   box-shadow: var(--container-shadow);
 }
 
-.folders-container:empty::after {
+.folders-container.is-empty::after {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -329,7 +334,7 @@ nav > ul img {
   background-color: color-mix(in srgb, var(--clr-primary) 10%, transparent 90%);
 }
 
-.folders-container.active:empty::after {
+.folders-container.active.is-empty::after {
   color: color-mix(in srgb, var(--clr-primary) 60%, transparent 40%);
 }
 
@@ -342,6 +347,31 @@ nav > ul img {
   justify-content: end;
   align-items: center;
   gap: 1em;
+}
+
+.delete.button {
+  pointer-events: none;
+  color: var(--clr-text-light);
+}
+
+.delete.button img {
+  width: 2em;
+}
+
+.bin {
+  width: 2em;
+  overflow: visible;
+}
+
+.bin-lid {
+  transform-box: view-box;
+  transform-origin: 392px 118px;
+  transition: transform 0.2s ease;
+}
+
+.delete-area.active .bin-lid,
+.delete.button.active .bin-lid {
+  transform: rotate(22deg);
 }
 
 .archive-container {
@@ -381,9 +411,7 @@ nav > ul img {
   padding: 5px 10px;
   margin: 1em;
   border-radius: 10px;
-  box-shadow:
-    rgba(108, 108, 108, 0.434) 0px 2px 5px 0px,
-    rgba(255, 255, 255, 0.413) 0px 1px 1px 0px;
+  box-shadow: var(--container-shadow);
 }
 
 .archive-container aside[hidden] {
@@ -466,10 +494,31 @@ nav > ul img {
   padding: 4px;
 }
 
+.file.icon-wrapper,
+.folder.icon-wrapper {
+  position: relative;
+}
+
 .file.icon-wrapper svg,
 .folder.icon-wrapper svg {
   color: var(--clr-tertiary);
   opacity: 0.8;
+}
+
+.file-count {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  right: 10px;
+  bottom: 0px;
+  font-size: 10px;
+  height: 15px;
+  width: 15px;
+  border-radius: 9999px;
+  color: var(--clr-bg);
+  background-color: rgb(218, 142, 119);
+  box-shadow: var(--container-shadow);
 }
 
 .draggable {
@@ -480,30 +529,17 @@ nav > ul img {
   touch-action: none;
 }
 
+.draggable.dragging {
+  transform-origin: center;
+  transition: none;
+}
+
+.draggable.returning {
+  transition: transform 0.2s ease;
+}
+
 .draggable:active {
   cursor: grabbing;
-}
-
-.delete-area {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: var(--clr-tertiary);
-}
-
-.delete-area.active svg {
-  color: rgb(239, 159, 134);
-}
-
-.custom-btn {
-  display: inline-block;
-  cursor: pointer;
-}
-
-.sr-only:focus + .custom-btn,
-.custom-btn:hover {
-  background-color: #1d4ed8;
-  outline: 2px solid #93c5fd;
 }
 
 footer {
@@ -513,6 +549,7 @@ footer {
   justify-content: space-between;
   width: 100%;
   font-size: var(--fs-footer);
+  color: var(--clr-bg);
   background-color: color-mix(in srgb, var(--clr-primary) 30%, transparent 70%);
   padding: 1em 2em;
   margin-top: auto;
@@ -520,7 +557,7 @@ footer {
 
 footer a {
   text-decoration: none;
-  color: var(--clr-text-light);
+  color: var(--clr-bg);
 }
 
 .links {
@@ -531,6 +568,7 @@ footer a {
   justify-content: center;
   align-items: center;
   width: fit-content;
+  color: var(--clr-bg);
 }
 
 .links a {
