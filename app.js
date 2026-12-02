@@ -1,5 +1,6 @@
 require("dotenv").config();
 require("./config/passport.config");
+const multer = require("multer");
 
 const express = require("express");
 const expressSession = require("express-session");
@@ -57,9 +58,12 @@ app.use((err, req, res, next) => {
     console.error("Cloudinary upload failed:", err);
     return res.status(502).json({ error: "Upload to storage failed." });
   }
-  
+
   console.error(err);
-  res.status(err.statusCode || 500).send(err.message);
+  const status = err.statusCode || 500;
+  res.status(status).json({
+    error: status < 500 ? err.message : "Something went wrong.",
+  });
 });
 
 const PORT = process.env.PORT || 3000;

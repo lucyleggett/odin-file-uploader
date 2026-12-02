@@ -30,7 +30,22 @@ const storage = new CloudinaryStorage({
 const uploadMiddleware = (req, res, next) => {
   const fileSize = Number(req.user.maxUploadSizeBytes) || DEFAULT_MAX_BYTES;
 
-  multer({ storage, limits: { fileSize } }).array("files", 10)(req, res, next);
+  multer({
+    storage,
+    limits: { fileSize },
+    fileFilter: (req, file, cb) => {
+      const allowedTypes =
+        /jpeg|jpb|png|svg|pdf|doc|docx|xls|xlsx|txt|csv|ppt|pptx|mp3|wav|mp4/;
+      const isMimeValid = allowedTypes.test(file.mimetype);
+      const isExtValid = allowedTypes.test(path.extname(file.originalname));
+
+      if (isMimeValid && isExtValid) return cb(null, true);
+
+      const error = new Error("Invalid file type.");
+      error.statusCode = 415;
+      cb(error);
+    },
+  }).array("files", 10)(req, res, next);
 };
 
 module.exports = uploadMiddleware;

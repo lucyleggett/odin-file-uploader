@@ -11,8 +11,11 @@ const uploadFiles = async (data) => {
       body: data,
     });
     const result = await res.json().catch(() => ({}));
-    if (!res.ok && res.status !== 207)
-      throw new Error(result.error ?? `HTTP ${res.status}`);
+
+    if (!res.ok && res.status !== 207) {
+      statusText.textContent = result.error ?? "Upload failed.";
+      return;
+    }
 
     statusText.textContent = result.failed
       ? `${result.saved} uploaded, ${result.failed} failed.`
