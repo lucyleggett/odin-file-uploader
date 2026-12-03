@@ -310,7 +310,11 @@ nav > ul img {
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease;
-  background-color: color-mix(in srgb, var(--clr-primary) 5%, transparent 95%);
+  background-color: color-mix(
+    in srgb,
+    var(--clr-primary) 5%,
+    var(--clr-bg) 95%
+  );
   box-shadow: var(--container-shadow);
 }
 
@@ -329,7 +333,7 @@ nav > ul img {
   left: 50%;
   transform: translate(-50%, -50%);
   content: "Drag and drop to upload";
-  color: color-mix(in srgb, var(--clr-primary) 35%, transparent 65%);
+  color: color-mix(in srgb, var(--clr-primary) 35%, var(--clr-bg) 65%);
   pointer-events: none;
   white-space: nowrap;
 }
@@ -337,11 +341,34 @@ nav > ul img {
 .folders-wrapper.active {
   border-color: var(--clr-primary);
   border-radius: 15px;
-  background-color: color-mix(in srgb, var(--clr-primary) 10%, transparent 90%);
+  background-color: color-mix(
+    in srgb,
+    var(--clr-primary) 10%,
+    var(--clr-bg) 90%
+  );
 }
 
 .folders-wrapper.active .folder-container.is-empty::after {
   color: color-mix(in srgb, var(--clr-primary) 60%, transparent 40%);
+}
+
+#status:empty {
+  display: none;
+}
+
+#status {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--clr-tertiary);
+  background-color: color-mix(
+    in srgb,
+    var(--clr-primary) 5%,
+    var(--clr-bg) 95%
+  );
+  padding: 0.5em 1em;
+  border-radius: 9999px;
 }
 
 .icon-wrapper > svg {
@@ -522,7 +549,7 @@ aside dl dd {
 .file-wrapper small,
 .folder-wrapper small {
   width: fit-content;
-  height: fit-content;
+  max-height: 36px;
   overflow-wrap: anywhere;
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -633,45 +660,6 @@ footer a {
 }
 
 /* @media (max-width: 600px) {
-  .container {
-    background-image: url(./images/universtock-GmF1ttRjl48-unsplash.jpg);
-  }
-
-  .logo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  nav {
-    justify-content: space-between;
-  }
-
-  nav h1 {
-    margin-left: 0;
-  }
-
-  .index-container {
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr auto;
-  }
-
-  main {
-    height: auto;
-    min-height: 0;
-    grid-template-rows: 1fr auto auto;
-  }
-
-  .message-container {
-    justify-content: flex-end;
-  }
-
-  aside {
-    width: 100%;
-    grid-area: 2 / 1 / 3 / -1;
-  }
-
   .narrow-media {
     position: unset;
     width: unset;

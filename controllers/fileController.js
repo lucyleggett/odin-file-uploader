@@ -106,5 +106,6 @@ exports.deleteFile = async (req, res) => {
   );
   if (!deleted) return res.status(404).send("File not found.");
 
-  await storage.deleteRemote(storageKey.split("/").pop(), resourceType);
+  res.status(204).end();
+  await storage.deleteRemote(storageKey, resourceType);
 };

@@ -13,17 +13,17 @@ const uploadFiles = async (data) => {
     const result = await res.json().catch(() => ({}));
 
     if (!res.ok && res.status !== 207) {
-      statusText.textContent = result.error ?? "Upload failed.";
+      statusText.textContent = result.error ?? "Upload failed";
       return;
     }
 
     statusText.textContent = result.failed
       ? `${result.saved} uploaded, ${result.failed} failed.`
-      : "Upload complete!";
+      : "Upload complete";
     location.reload();
   } catch (error) {
     console.error("Upload failed:", error);
-    statusText.textContent = "Network error.";
+    statusText.textContent = "Network error";
   } finally {
     fileInput.value = "";
   }
@@ -67,7 +67,7 @@ uploadArea.addEventListener("drop", async (e) => {
     await uploadFiles(formData);
   } catch (error) {
     console.error("Drop failed:", error);
-    statusText.textContent = "Could not read dropped files.";
+    statusText.textContent = "Error reading dropped files";
   }
 });
 

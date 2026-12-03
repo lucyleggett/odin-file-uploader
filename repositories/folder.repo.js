@@ -63,6 +63,7 @@ exports.deleteFolderTree = (folderId, userId) =>
     return {
       deleted: result.count > 0,
       storageKeys: files.map((f) => f.storageKey),
+      resourceTypes: files.map((f) => f.resourceType),
     };
   });
 

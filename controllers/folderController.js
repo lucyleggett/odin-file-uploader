@@ -68,14 +68,14 @@ exports.openFolder = async (req, res) => {
 exports.deleteFolder = async (req, res) => {
   if (!req.folder) return res.status(400).send("Cannot delete root.");
 
-  const { deleted, storageKeys } = await folderRepo.deleteFolderTree(
-    req.folder.id,
-    req.user.id,
-  );
+  const { deleted, storageKeys, resourceTypes } =
+    await folderRepo.deleteFolderTree(req.folder.id, req.user.id);
   if (!deleted) return res.status(404).end();
 
   res.status(204).end();
-  await storage.deleteMany(storageKeys);
+  storageKeys.map(async (storageKey, i) => {
+    await storage.deleteRemote(storageKey, resourceTypes[i]);
+  });
 };
 
 exports.getFilePath = async (folder, userId) => {

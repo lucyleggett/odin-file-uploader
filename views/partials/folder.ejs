@@ -1,7 +1,7 @@
 <% const contentsCount = folder._count.files + folder._count.folders %>
 
 <div class="folder-container">
-  <div class="folder-wrapper draggable can-open" data-url="/folders/<%= folder.id %>">
+  <div class="folder-wrapper draggable can-open" data-openurl="/folders/<%= folder.id %>" data-deleteurl="/folders/<%= folder.id %>/delete">
     <div class="folder icon-wrapper">
       <i class="fa-regular fa-folder-closed"></i>
       <% if (contentsCount > 0) { %>

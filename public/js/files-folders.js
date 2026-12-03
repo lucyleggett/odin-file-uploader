@@ -1,3 +1,5 @@
+const statusInfo = document.getElementById("status");
+
 const formatBytes = (n) => {
   if (n < 1024) return `${n} B`;
   const units = ["KB", "MB", "GB", "TB"];
@@ -39,8 +41,8 @@ document.querySelectorAll(".editable").forEach((element) => {
     } catch (err) {
       element.textContent = original;
       element.classList.includes("folder")
-        ? alert("Could not rename folder.")
-        : alert("Could not rename file.");
+        ? (statusInfo.textContent = "Could not rename folder")
+        : (statusInfo.textContent = "Could not rename file");
     }
   });
 
@@ -59,23 +61,28 @@ document.querySelectorAll(".can-open").forEach((element) => {
   element.addEventListener("dblclick", (e) => {
     if (e.target.closest(".editable")) return;
 
-    window.location.href = element.dataset.url;
+    window.location.href = element.dataset.openurl;
   });
 });
 
 async function deleteItem(element) {
-  const url = element.dataset.deleteUrl;
+  const url = element.dataset.deleteurl;
+  statusInfo.textContent = "Deleting...";
 
   try {
-    const res = await fetch(`${url}/delete`, {
+    const res = await fetch(url, {
       method: "POST",
     });
     if (!res.ok) throw new Error(await res.text());
     (element.closest(".folder-container") ?? element).remove();
+    statusInfo.textContent = "Successfully deleted";
+    setTimeout(() => {
+      statusInfo.textContent = "";
+    }, 1000);
   } catch (err) {
     console.error("Delete failed:", err);
     element.style.transform = "";
-    alert("Could not delete.");
+    statusInfo.textContent = "Delete failed";
   }
 }
 
