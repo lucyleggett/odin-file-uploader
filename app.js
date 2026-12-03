@@ -9,8 +9,10 @@ const { PrismaSessionStore } = require("@quixo3/prisma-session-store");
 const path = require("node:path");
 const passport = require("passport");
 
-const authRouter = require("./routes/authRouter");
-const indexRouter = require("./routes/indexRouter.js");
+const { authRouter } = require("./routes/authRouter");
+const indexRouter = require("./routes/indexRouter");
+const filesRouter = require("./routes/filesRouter");
+const foldersRouter = require("./routes/foldersRouter");
 
 const app = express();
 
@@ -45,6 +47,8 @@ app.use((req, res, next) => {
 
 app.use("/", authRouter);
 app.use("/", indexRouter);
+app.use("/files", filesRouter);
+app.use("/folders", foldersRouter);
 
 app.use((err, req, res, next) => {
   if (err instanceof multer.MulterError) {
