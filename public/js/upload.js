@@ -38,19 +38,20 @@ fileInput.addEventListener("change", async () => {
   await uploadFiles(formData);
 });
 
+const uploadWrapper = document.querySelector(".folders-wrapper");
 const uploadArea = document.querySelector(".folders-container");
 uploadArea.addEventListener("dragover", (e) => {
   e.preventDefault();
-  uploadArea.classList.add("active");
+  uploadWrapper.classList.add("active");
 });
 
 uploadArea.addEventListener("dragleave", () => {
-  uploadArea.classList.remove("active");
+  uploadWrapper.classList.remove("active");
 });
 
 uploadArea.addEventListener("drop", async (e) => {
   e.preventDefault();
-  uploadArea.classList.remove("active");
+  uploadWrapper.classList.remove("active");
 
   const items = Array.from(e.dataTransfer.items);
   try {

@@ -35,7 +35,7 @@ const uploadMiddleware = (req, res, next) => {
     limits: { fileSize },
     fileFilter: (req, file, cb) => {
       const allowedTypes =
-        /jpeg|jpb|png|svg|pdf|doc|docx|xls|xlsx|txt|csv|ppt|pptx|mp3|wav|mp4/;
+        /jpeg|jpg|png|svg|gif|pdf|doc|docx|xls|xlsx|txt|csv|ppt|pptx|mp3|wav|mp4/;
       const isMimeValid = allowedTypes.test(file.mimetype);
       const isExtValid = allowedTypes.test(path.extname(file.originalname));
 

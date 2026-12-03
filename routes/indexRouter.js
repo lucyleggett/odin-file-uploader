@@ -10,7 +10,7 @@ function ensureAuth(req, res, next) {
   res.redirect("/login");
 }
 
-indexRouter.get("/", ensureAuth, indexController.viewIndex);
+indexRouter.get(["/", "/folders"], ensureAuth, indexController.viewIndex);
 
 indexRouter.post(
   "/folders/:folderId/upload",

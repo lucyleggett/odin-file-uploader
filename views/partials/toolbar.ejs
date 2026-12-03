@@ -1,7 +1,7 @@
 <div class="toolbar-container">
   <form action="/folders/<%= locals.folder ? locals.folder.id : 'root' %>/new-folder" method="post">
     <button type="submit">
-      <i class="fa-regular fa-folder-closed"></i>
+      <i class="fa-solid fa-folder-closed"></i>
       New folder
     </button>
   </form>
@@ -11,7 +11,6 @@
       Upload
     </label>
     <input type="file" name="files" id="files" class="sr-only" multiple>
-    <p id="status" aria-live="polite"></p>
   </div>
   <div class="delete button" aria-label="Delete">
     <svg class="bin" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">

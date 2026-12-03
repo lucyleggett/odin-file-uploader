@@ -187,11 +187,20 @@ document.querySelectorAll(".file-container").forEach((element) => {
       fileEl.dataset;
 
     const rootName = name.split(".")[0];
+    const date = new Date(created);
+    const createdDateTime = date.toLocaleTimeString([], {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    });
 
     infoMenu.querySelector(".info-name").textContent = name;
     infoMenu.querySelector(".info-type").textContent = filetype;
     infoMenu.querySelector(".info-size").textContent = formatBytes(size);
-    infoMenu.querySelector(".info-created").textContent = created;
+    infoMenu.querySelector(".info-created").textContent = createdDateTime;
     infoMenu.querySelector(".download").href =
       `https://res.cloudinary.com/vi92lf1o/${resourcetype}/fetch/fl_attachment:${rootName}/${cloudinaryurl}`;
     infoMenu.hidden = false;
