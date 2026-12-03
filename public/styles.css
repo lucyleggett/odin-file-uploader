@@ -123,6 +123,12 @@ body {
   color: var(--clr-text-light);
 }
 
+body.access {
+  background-image: url(images/plasmanica-generator-JdgYHqrGVDg-unsplash-large.jpg);
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
 h1 {
   font-size: var(--fs-title);
 }
@@ -214,12 +220,18 @@ h3 {
   width: 100%;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 9999px;
-  background-color: color-mix(in srgb, white 50%, transparent 50%);
+  background-color: color-mix(in srgb, var(--clr-primary) 50%, transparent 50%);
   box-shadow: var(--input-shadow);
   padding: 0.5em 0.75em;
 }
 
+.access-form input::placeholder {
+  color: var(--clr-bg);
+}
+
 .access-form a {
+  font-weight: 600;
+  color: var(--clr-tertiary);
   text-decoration: none;
 }
 
@@ -228,7 +240,7 @@ h3 {
   padding: 0.5em;
   margin: 1em 0;
   color: var(--clr-text-light);
-  background-color: color-mix(in srgb, var(--clr-primary) 65%, transparent 35%);
+  background-color: color-mix(in srgb, var(--clr-bg) 65%, transparent 35%);
   border: none;
   border-radius: 9999px;
   box-shadow: var(--button-shadow);
@@ -321,8 +333,8 @@ nav > ul img {
 .folders-container {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(auto, 100px));
-  grid-template-rows: repeat(auto-fit, minmax(auto, 100px));
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  grid-auto-rows: 100px;
   gap: 10px;
   padding: 1em 0.5em;
 }
@@ -461,10 +473,6 @@ nav > ul img {
   border: none;
 }
 
-.folders-wrapper aside h3 {
-  padding: 1em 2em;
-}
-
 .folders-wrapper aside dl {
   display: flex;
   align-items: center;
@@ -479,7 +487,7 @@ aside dl dd {
   width: fit-content;
 }
 
-aside dl dd {
+aside dl dd:not(.info-name) {
   font-weight: 200;
   white-space: nowrap;
 }
@@ -523,6 +531,7 @@ aside dl dd {
   background-color: color-mix(in srgb, var(--clr-primary) 20%, transparent 80%);
   border-radius: 9999px;
   padding: 0 10px 3px 10px;
+  cursor: pointer;
 }
 
 .file-path span {
@@ -532,6 +541,7 @@ aside dl dd {
 .folder-container,
 .file-container {
   position: relative;
+  height: fit-content;
 }
 
 .file-wrapper,
@@ -659,28 +669,52 @@ footer a {
   border-width: 0;
 }
 
-/* @media (max-width: 600px) {
-  .narrow-media {
-    position: unset;
-    width: unset;
-    height: unset;
-    padding: unset;
-    margin: unset;
-    overflow: unset;
-    clip: unset;
-    white-space: unset;
-    border-width: unset;
+@media (max-width: 600px) {
+  body.access {
+    background-image: url(images/plasmanica-generator-JdgYHqrGVDg-unsplash-small.jpg);
   }
 
-  .wide-media {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border-width: 0;
+  .toolbar-container {
+    justify-content: center;
   }
-} */
+
+  .folders-container {
+    grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+    grid-auto-rows: 93px;
+  }
+
+  .file-wrapper,
+  .folder-wrapper {
+    width: 68px;
+  }
+
+  .file-wrapper small,
+  .folder-wrapper small {
+    font-size: 12px;
+    max-height: 34px;
+  }
+
+  .folders-wrapper aside {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    padding: 0 1em;
+  }
+
+  .folders-wrapper aside dl {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 12px;
+    margin-right: 1em;
+  }
+
+  .half-border {
+    padding-right: 0;
+  }
+
+  .half-border::after {
+    width: 0;
+    background-color: transparent;
+  }
+}

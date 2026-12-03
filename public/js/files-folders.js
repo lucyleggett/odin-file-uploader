@@ -153,7 +153,7 @@ document.querySelectorAll(".draggable").forEach((element) => {
 
       if (
         droppedOnDelete &&
-        window.confirm("Delete this? Folders will lose all their contents.")
+        window.confirm("Are you sure you want to delete this?")
       ) {
         await deleteItem(element);
       } else {
